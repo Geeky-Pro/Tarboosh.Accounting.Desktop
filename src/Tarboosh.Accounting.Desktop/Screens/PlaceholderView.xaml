@@ -1,0 +1,12 @@
+<UserControl x:Class="Tarboosh.Accounting.Desktop.Screens.PlaceholderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock x:Name="TitleText" FontSize="24" FontWeight="SemiBold"
+                   Foreground="{StaticResource App.Foreground}" TextAlignment="Center" />
+        <TextBlock Text="شاشة مؤقتة للتجربة — تُستبدل بالشاشة الحقيقية لاحقاً"
+                   FontSize="13" Foreground="{StaticResource App.Muted}"
+                   Margin="0,10,0,0" TextAlignment="Center" />
+    </StackPanel>
+</UserControl>

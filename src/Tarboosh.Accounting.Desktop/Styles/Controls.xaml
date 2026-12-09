@@ -1,0 +1,73 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Primary action button (blue, like the reference accounting apps) -->
+    <Style x:Key="App.PrimaryButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource App.Blue}" />
+        <Setter Property="Foreground" Value="{StaticResource App.OnAccent}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="22,8" />
+        <Setter Property="Margin" Value="4,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="5"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource App.BlueDark}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Standard text input -->
+    <Style x:Key="App.TextBox" TargetType="TextBox">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="Margin" Value="0,3" />
+        <Setter Property="BorderBrush" Value="{StaticResource App.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="App.ComboBox" TargetType="ComboBox">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="6,3" />
+        <Setter Property="Margin" Value="0,3" />
+    </Style>
+
+    <!-- Field label (sits on the right in RTL forms) -->
+    <Style x:Key="App.FieldLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource App.Foreground}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="10,3,0,3" />
+    </Style>
+
+    <!-- Coloured section block used on the side of data forms -->
+    <Style x:Key="App.SectionBlock" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource App.Blue}" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="Padding" Value="10,14" />
+    </Style>
+
+    <Style x:Key="App.SectionBlockTitle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource App.OnAccent}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+</ResourceDictionary>

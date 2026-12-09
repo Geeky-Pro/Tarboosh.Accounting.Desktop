@@ -1,0 +1,129 @@
+<UserControl x:Class="Tarboosh.Accounting.Desktop.Screens.CompanyInfoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft" Background="{StaticResource App.Surface}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" MaxWidth="980">
+            <Border BorderBrush="{StaticResource App.Border}" BorderThickness="0,0,0,1" Padding="0,0,0,8">
+                <TextBlock Text="بيانات الشركة هي جميع البيانات التي تستخدم في عرض التقارير"
+                           FontSize="14" FontWeight="SemiBold"
+                           Foreground="{StaticResource App.Foreground}" />
+            </Border>
+
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="230" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Section blocks (right side in RTL) -->
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <Border Style="{StaticResource App.SectionBlock}" Background="{StaticResource App.Orange}">
+                        <TextBlock Text="بيانات الشركة" Style="{StaticResource App.SectionBlockTitle}" />
+                    </Border>
+                    <Border Style="{StaticResource App.SectionBlock}">
+                        <TextBlock Text="بيانات الاتصال" Style="{StaticResource App.SectionBlockTitle}" />
+                    </Border>
+                    <Border Style="{StaticResource App.SectionBlock}">
+                        <TextBlock Text="العنوان" Style="{StaticResource App.SectionBlockTitle}" />
+                    </Border>
+                </StackPanel>
+
+                <!-- Form fields -->
+                <Grid Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="اسم المؤسسة *" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="مجال العمل" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="الرقم الضريبي" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="2" Grid.Column="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="السجل التجاري" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="3" Grid.Column="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="أرضي - موبايل" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource App.TextBox}" Margin="0,3,6,3"
+                             TextChanged="Field_TextChanged" />
+                    <TextBox Grid.Row="4" Grid.Column="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="الفاكس" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="5" Grid.Column="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="الإيميل" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="الشارع" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="المدينة" Style="{StaticResource App.FieldLabel}" />
+                    <TextBox Grid.Row="8" Grid.Column="2" Style="{StaticResource App.TextBox}"
+                             TextChanged="Field_TextChanged" />
+
+                    <TextBlock Grid.Row="9" Grid.Column="0" Text="البلد" Style="{StaticResource App.FieldLabel}" />
+                    <ComboBox Grid.Row="9" Grid.Column="2" Style="{StaticResource App.ComboBox}" SelectedIndex="0">
+                        <ComboBoxItem Content="اليمن" />
+                        <ComboBoxItem Content="السعودية" />
+                        <ComboBoxItem Content="مصر" />
+                    </ComboBox>
+
+                    <TextBlock Grid.Row="10" Grid.Column="0" Text="العملة *" Style="{StaticResource App.FieldLabel}" />
+                    <ComboBox Grid.Row="10" Grid.Column="1" Style="{StaticResource App.ComboBox}" Margin="0,3,6,3" SelectedIndex="0">
+                        <ComboBoxItem Content="ريال يمني" />
+                        <ComboBoxItem Content="ريال سعودي" />
+                        <ComboBoxItem Content="دولار أمريكي" />
+                    </ComboBox>
+                    <ComboBox Grid.Row="10" Grid.Column="2" Style="{StaticResource App.ComboBox}" SelectedIndex="0">
+                        <ComboBoxItem Content="فلس" />
+                        <ComboBoxItem Content="هللة" />
+                        <ComboBoxItem Content="سنت" />
+                    </ComboBox>
+                </Grid>
+
+                <!-- Company logo (left side in RTL) -->
+                <StackPanel Grid.Column="2" Margin="14,0,0,0">
+                    <TextBlock Text="شعار المؤسسة" Style="{StaticResource App.FieldLabel}" HorizontalAlignment="Center" />
+                    <Border BorderBrush="{StaticResource App.Foreground}" BorderThickness="1"
+                            Width="200" Height="190" Margin="0,6,0,0" Background="{StaticResource App.Surface}">
+                        <TextBlock Text="الشعار" Foreground="{StaticResource App.Muted}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,22,0,0">
+                <Button Content="حفظ البيانات" Style="{StaticResource App.PrimaryButton}" Click="Save_Click" />
+                <Button Content="إغلاق" Style="{StaticResource App.PrimaryButton}" Click="Close_Click" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

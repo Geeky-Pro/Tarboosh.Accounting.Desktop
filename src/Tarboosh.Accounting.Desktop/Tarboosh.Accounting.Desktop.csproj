@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Tarboosh.Accounting.Desktop</RootNamespace>
+    <AssemblyName>Tarboosh.Accounting.Desktop</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!--
+    Development loop: the library repo is cloned NEXT TO this repo, e.g.
+      Dev/
+      ├── Tarboosh.TabbedWorkspace/      (the library)
+      └── Tarboosh.Accounting.Desktop/   (this repo)
+    Edits in the library are picked up by this app on the next build.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Tarboosh.TabbedWorkspace\src\Tarboosh.UI\Tarboosh.UI.csproj" />
+  </ItemGroup>
+
+  <!--
+    Package mode (alternative to the ProjectReference above):
+    remove the ProjectReference ItemGroup and uncomment these lines.
+  <ItemGroup>
+    <PackageReference Include="Tarboosh.TabbedWorkspace" Version="0.1.0-preview.1" />
+    <PackageReference Include="Tarboosh.UI" Version="0.1.0-preview.1" />
+  </ItemGroup>
+  -->
+
+</Project>

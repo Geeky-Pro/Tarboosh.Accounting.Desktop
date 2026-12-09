@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Palette approximated from the DEXEF / Smart_Acc orange shell.
+         Replace the values with the exact ones from the original project styles. -->
+
+    <Color x:Key="App.OrangeColor">#E9711C</Color>
+    <Color x:Key="App.OrangeDarkColor">#C85A0E</Color>
+    <Color x:Key="App.OrangeLightColor">#F58A3C</Color>
+    <Color x:Key="App.BlueColor">#35A6E8</Color>
+    <Color x:Key="App.BlueDarkColor">#1F8BD0</Color>
+
+    <SolidColorBrush x:Key="App.Orange" Color="{StaticResource App.OrangeColor}" />
+    <SolidColorBrush x:Key="App.OrangeDark" Color="{StaticResource App.OrangeDarkColor}" />
+    <SolidColorBrush x:Key="App.OrangeLight" Color="{StaticResource App.OrangeLightColor}" />
+    <SolidColorBrush x:Key="App.Blue" Color="{StaticResource App.BlueColor}" />
+    <SolidColorBrush x:Key="App.BlueDark" Color="{StaticResource App.BlueDarkColor}" />
+
+    <SolidColorBrush x:Key="App.Surface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="App.SurfaceAlt" Color="#F4F6F9" />
+    <SolidColorBrush x:Key="App.Border" Color="#D7DEE8" />
+    <SolidColorBrush x:Key="App.Foreground" Color="#1F2A37" />
+    <SolidColorBrush x:Key="App.Muted" Color="#6B7A90" />
+    <SolidColorBrush x:Key="App.OnAccent" Color="#FFFFFF" />
+
+</ResourceDictionary>
