@@ -20,7 +20,7 @@
     Edits in the library are picked up by this app on the next build.
   -->
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Tarboosh.TabbedWorkspace\src\Tarboosh.UI\Tarboosh.UI.csproj" />
+    <ProjectReference Include="C:\Users\alsslwy\source\repos\Tarboosh.TabbedWorkspace\src\Tarboosh.UI\Tarboosh.UI.csproj" />
   </ItemGroup>
 
   <!--
