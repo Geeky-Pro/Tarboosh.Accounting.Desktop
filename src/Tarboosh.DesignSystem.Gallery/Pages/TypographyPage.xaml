@@ -7,6 +7,14 @@
 <TextBlock Text="نص أساسي Body — هذا هو حجم النص الافتراضي في الشاشات والنماذج." Style="{StaticResource Tb.Body}"/>
 <TextBlock Text="نص خافت Muted — للملاحظات والوصف الثانوي وأرقام المستندات." Style="{StaticResource Tb.Muted}" Margin="0,6,0,0"/>
 <TextBlock Text="رسالة خطأ Error — تظهر تحت الحقل عند فشل التحقق." Style="{StaticResource Tb.ErrorText}" Margin="0,6,0,0"/>
+        <Border Style="{StaticResource Tb.Card}" Margin="0,18,0,0">
+            <StackPanel>
+                <TextBlock Text="خط التطبيق — Dexef ERP (مضمّن بالمكتبة)" Style="{StaticResource Tb.Heading}"/>
+                <TextBlock Text="فاتورة مبيعات نقدية — محلات الطربوش السلوى لمواد البناء والأدوات الصحية والكهربائية" Style="{StaticResource Tb.Body}" FontSize="16"/>
+                <TextBlock Text="Sales Invoice 279 — Total 6,900.00 YER — 0123456789" Style="{StaticResource Tb.Body}" FontSize="16" Margin="0,6,0,0"/>
+                <TextBlock Text="كل نصوص المعرض والتطبيقات المستهلكة تظهر بهذا الخط تلقائياً لأنه صار قيمة Tb.FontFamily، مع Segoe UI وTahoma كاحتياط للحروف غير الموجودة فيه." Style="{StaticResource Tb.Muted}" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
 
     </StackPanel>
 </UserControl>

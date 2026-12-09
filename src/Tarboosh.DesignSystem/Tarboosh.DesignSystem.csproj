@@ -11,4 +11,12 @@
     <PackageId>Tarboosh.DesignSystem</PackageId>
     <Description>Central WPF design system for Tarboosh projects: tokens, Light/Dark themes and shared control styles.</Description>
   </PropertyGroup>
+
+  <!-- Embedded application font (Dexef ERP, Regular). Referenced from Tokens.xaml
+       as Tb.FontFamily via its pack URI. The .ttf is NOT tracked in git (binary,
+       local only — see .gitignore); when the file is absent the include is skipped
+       and Tb.FontFamily falls back to Segoe UI / Tahoma. -->
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\DexefERP.ttf" Condition="Exists('Assets\Fonts\DexefERP.ttf')" />
+  </ItemGroup>
 </Project>

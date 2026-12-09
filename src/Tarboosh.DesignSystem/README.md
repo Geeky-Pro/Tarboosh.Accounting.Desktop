@@ -30,6 +30,10 @@ Tarboosh.DesignSystem/
 │   ├── EmptyState            Icon + title + message + action slot (Title / Message / Icon DPs)
 │   └── SectionHeader         Section title + description (Title / Description DPs)
 ├── Converters/               BooleanToVisibility / NullOrEmptyToVisibility / InverseBoolean
+├── Assets/Fonts/DexefERP.ttf Embedded application font; Tb.FontFamily points at it
+│                             (© 2017 Dexef Co. — added at the owner's request 2026-12-09.
+│                             The .ttf is git-ignored and stays local: the library builds
+│                             and runs without it, falling back to Segoe UI / Tahoma.)
 └── ThemeManager.cs           Apply(TbTheme.Light | Dark) — live palette swap, no restart
 ```
 
