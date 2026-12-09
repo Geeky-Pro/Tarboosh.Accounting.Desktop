@@ -425,7 +425,4 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 
-# Embedded application font (Dexef ERP) — binary, kept local only, not tracked.
-# Drop DexefERP.ttf into src/Tarboosh.DesignSystem/Assets/Fonts/ on your machine;
-# the library uses it when present and falls back to Segoe UI / Tahoma when not.
-src/Tarboosh.DesignSystem/Assets/Fonts/*.ttf
+
