@@ -1,0 +1,9 @@
+<UserControl x:Class="Tarboosh.DesignSystem.Controls.SearchBox" x:Name="Root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBox Grid.Column="0" Style="{StaticResource Tb.TextBox}"
+                 Text="{Binding Text, ElementName=Root, UpdateSourceTrigger=PropertyChanged}"/>
+        <Button Grid.Column="1" Content="×" Style="{StaticResource Tb.Button.Ghost}" Padding="10,4" Margin="4,0,0,0" Click="OnClear"/>
+    </Grid>
+</UserControl>

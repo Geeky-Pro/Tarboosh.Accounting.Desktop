@@ -25,6 +25,8 @@
                 <ListBoxItem Tag="DataPage" Content="الجداول والبيانات" Padding="12,8" />
                 <ListBoxItem Tag="LayoutPage" Content="البطاقات والتنبيهات والتخطيط" Padding="12,8" />
                 <ListBoxItem Tag="FormSamplePage" Content="نموذج شاشة كاملة" Padding="12,8" />
+                <ListBoxItem Tag="IconsPage" Content="الأيقونات" Padding="12,8" />
+                <ListBoxItem Tag="ComponentsPage" Content="العناصر المركبة" Padding="12,8" />
         </ListBox>
 
         <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto">

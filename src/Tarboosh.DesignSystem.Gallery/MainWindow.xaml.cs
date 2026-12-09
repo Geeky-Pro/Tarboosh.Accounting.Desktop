@@ -17,6 +17,8 @@ public partial class MainWindow : Window
         ["DataPage"] = () => new DataPage(),
         ["LayoutPage"] = () => new LayoutPage(),
         ["FormSamplePage"] = () => new FormSamplePage(),
+        ["IconsPage"] = () => new IconsPage(),
+        ["ComponentsPage"] = () => new ComponentsPage(),
     };
     private readonly Dictionary<string, UserControl> _cache = new();
 

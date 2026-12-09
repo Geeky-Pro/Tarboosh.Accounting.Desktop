@@ -1,11 +1,18 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Primitives.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Tokens.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Colors.Light.xaml" />
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Icons.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Text.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Button.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Input.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Data.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Layout.xaml" />
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Menu.xaml" />
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Navigation.xaml" />
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Feedback.xaml" />
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Scroll.xaml" />
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Components.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

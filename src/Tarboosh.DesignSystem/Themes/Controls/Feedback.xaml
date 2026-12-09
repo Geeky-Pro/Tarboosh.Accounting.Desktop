@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+<Style x:Key="Tb.ToolTip" TargetType="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource Tb.Brush.Text}"/><Setter Property="Foreground" Value="{DynamicResource Tb.Brush.Surface}"/>
+    <Setter Property="FontFamily" Value="{StaticResource Tb.FontFamily}"/><Setter Property="FontSize" Value="{StaticResource Tb.FontSize.Sm}"/><Setter Property="Padding" Value="8,4"/>
+</Style>
+<Style x:Key="Tb.ProgressBar.Small" TargetType="ProgressBar" BasedOn="{StaticResource Tb.ProgressBar}"><Setter Property="Height" Value="4"/></Style>
+<Style x:Key="Tb.Slider" TargetType="Slider"><Setter Property="Foreground" Value="{DynamicResource Tb.Brush.Primary}"/></Style>
+</ResourceDictionary>
