@@ -7,6 +7,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3F2A9C41-7B5
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tarboosh.Accounting.Desktop", "src\Tarboosh.Accounting.Desktop\Tarboosh.Accounting.Desktop.csproj", "{B7E1A2C4-3D5F-4A6B-8C9D-1E2F3A4B5C6D}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tarboosh.DesignSystem", "src\Tarboosh.DesignSystem\Tarboosh.DesignSystem.csproj", "{D51A7B20-9C3E-4F81-A2D6-4E5B6C7D8E9F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tarboosh.DesignSystem.Gallery", "src\Tarboosh.DesignSystem.Gallery\Tarboosh.DesignSystem.Gallery.csproj", "{E62B8C31-0D4F-4A92-B3E7-5F6C7D8E9A0B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,8 +21,18 @@ Global
 		{B7E1A2C4-3D5F-4A6B-8C9D-1E2F3A4B5C6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B7E1A2C4-3D5F-4A6B-8C9D-1E2F3A4B5C6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B7E1A2C4-3D5F-4A6B-8C9D-1E2F3A4B5C6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D51A7B20-9C3E-4F81-A2D6-4E5B6C7D8E9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D51A7B20-9C3E-4F81-A2D6-4E5B6C7D8E9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D51A7B20-9C3E-4F81-A2D6-4E5B6C7D8E9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D51A7B20-9C3E-4F81-A2D6-4E5B6C7D8E9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E62B8C31-0D4F-4A92-B3E7-5F6C7D8E9A0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E62B8C31-0D4F-4A92-B3E7-5F6C7D8E9A0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E62B8C31-0D4F-4A92-B3E7-5F6C7D8E9A0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E62B8C31-0D4F-4A92-B3E7-5F6C7D8E9A0B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{B7E1A2C4-3D5F-4A6B-8C9D-1E2F3A4B5C6D} = {3F2A9C41-7B5D-4E1A-9C2B-5D8E6F7A1B34}
+		{D51A7B20-9C3E-4F81-A2D6-4E5B6C7D8E9F} = {3F2A9C41-7B5D-4E1A-9C2B-5D8E6F7A1B34}
+		{E62B8C31-0D4F-4A92-B3E7-5F6C7D8E9A0B} = {3F2A9C41-7B5D-4E1A-9C2B-5D8E6F7A1B34}
 	EndGlobalSection
 EndGlobal

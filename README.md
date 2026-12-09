@@ -12,8 +12,10 @@ windows, and an unsaved-changes close guard — the DEXEF-style experience.
 ## Layout of this repo
 
 ```
-Tarboosh.Accounting.Desktop.sln
+Tarboosh.Accounting.Desktop.sln     (3 projects, all under src/)
 nuget.config                        (nuget.org + ../local-nuget feed)
+src/Tarboosh.DesignSystem/          (central design system library: tokens, Light/Dark palettes, Tb.* styles, ThemeManager)
+src/Tarboosh.DesignSystem.Gallery/  (showcase app for the design system: 8 pages, live Light/Dark + RTL/LTR switches; references the library)
 src/Tarboosh.Accounting.Desktop/
 ├── App.xaml                        (merges the app style dictionaries)
 ├── Shell/

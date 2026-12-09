@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Dark palette - same keys as the other palette, only values differ. -->
+    <SolidColorBrush x:Key="Tb.Brush.Accent" Color="#F07D2B" />
+    <SolidColorBrush x:Key="Tb.Brush.AccentHover" Color="#F58A3C" />
+    <SolidColorBrush x:Key="Tb.Brush.AccentLight" Color="#C85A0E" />
+    <SolidColorBrush x:Key="Tb.Brush.Primary" Color="#35A6E8" />
+    <SolidColorBrush x:Key="Tb.Brush.PrimaryHover" Color="#5CB8EE" />
+    <SolidColorBrush x:Key="Tb.Brush.Danger" Color="#E57368" />
+    <SolidColorBrush x:Key="Tb.Brush.DangerHover" Color="#EF9A94" />
+    <SolidColorBrush x:Key="Tb.Brush.Success" Color="#2ECC71" />
+    <SolidColorBrush x:Key="Tb.Brush.Warning" Color="#F1C40F" />
+    <SolidColorBrush x:Key="Tb.Brush.Surface" Color="#1E242E" />
+    <SolidColorBrush x:Key="Tb.Brush.SurfaceAlt" Color="#262E3A" />
+    <SolidColorBrush x:Key="Tb.Brush.SurfaceHover" Color="#2F3949" />
+    <SolidColorBrush x:Key="Tb.Brush.Border" Color="#3D4A5E" />
+    <SolidColorBrush x:Key="Tb.Brush.BorderStrong" Color="#5A6B84" />
+    <SolidColorBrush x:Key="Tb.Brush.Text" Color="#EDF2F7" />
+    <SolidColorBrush x:Key="Tb.Brush.TextMuted" Color="#A0AEC0" />
+    <SolidColorBrush x:Key="Tb.Brush.OnAccent" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Tb.Brush.InputBackground" Color="#171C24" />
+    <SolidColorBrush x:Key="Tb.Brush.HeaderBackground" Color="#C85A0E" />
+</ResourceDictionary>

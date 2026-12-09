@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Tarboosh.DesignSystem</RootNamespace>
+    <AssemblyName>Tarboosh.DesignSystem</AssemblyName>
+    <Version>0.1.0</Version>
+    <PackageId>Tarboosh.DesignSystem</PackageId>
+    <Description>Central WPF design system for Tarboosh projects: tokens, Light/Dark themes and shared control styles.</Description>
+  </PropertyGroup>
+</Project>

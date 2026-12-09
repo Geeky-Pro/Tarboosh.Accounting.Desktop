@@ -1,0 +1,20 @@
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.SelectionPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="الاختيار والتبديل" Style="{StaticResource Tb.Title}" Margin="0,0,0,4"/>
+
+<TextBlock Text="قائمة منسدلة" Style="{StaticResource Tb.FieldLabel}"/>
+<ComboBox Style="{StaticResource Tb.ComboBox}" SelectedIndex="0" Width="280" HorizontalAlignment="Left">
+    <ComboBoxItem Content="نقداً"/><ComboBoxItem Content="آجل"/><ComboBoxItem Content="تحويل بنكي"/>
+</ComboBox>
+<TextBlock Text="تاريخ" Style="{StaticResource Tb.FieldLabel}" Margin="0,12,0,4"/>
+<DatePicker Style="{StaticResource Tb.DatePicker}" Width="280" HorizontalAlignment="Left"/>
+<TextBlock Text="خيارات متعددة" Style="{StaticResource Tb.Heading}" Margin="0,20,0,4"/>
+<CheckBox Content="تفعيل المراجعة قبل الترحيل" Style="{StaticResource Tb.CheckBox}" IsChecked="True"/>
+<CheckBox Content="منع البيع بالكمية السالبة" Style="{StaticResource Tb.CheckBox}" IsChecked="True"/>
+<CheckBox Content="خيار معطّل" Style="{StaticResource Tb.CheckBox}" IsEnabled="False"/>
+<TextBlock Text="خيار واحد" Style="{StaticResource Tb.Heading}" Margin="0,16,0,4"/>
+<RadioButton Content="السنة المالية: ميلادية" Style="{StaticResource Tb.RadioButton}" IsChecked="True" GroupName="fy"/>
+<RadioButton Content="السنة المالية: هجرية" Style="{StaticResource Tb.RadioButton}" GroupName="fy"/>
+
+    </StackPanel>
+</UserControl>

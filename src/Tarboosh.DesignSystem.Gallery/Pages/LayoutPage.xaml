@@ -1,0 +1,18 @@
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.LayoutPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="البطاقات والتنبيهات والتخطيط" Style="{StaticResource Tb.Title}" Margin="0,0,0,4"/>
+
+<Border Style="{StaticResource Tb.Card}"><StackPanel><TextBlock Text="بطاقة عادية Card" Style="{StaticResource Tb.Heading}"/><TextBlock Text="حاوية المحتوى الأساسية في الشاشات — خلفية السطح، حد خفيف، زوايا دائرية." Style="{StaticResource Tb.Body}"/></StackPanel></Border>
+<Border Style="{StaticResource Tb.Alert.Success}"><TextBlock Text="تنبيه نجاح — تم حفظ المستند وترحيله." Style="{StaticResource Tb.Body}"/></Border>
+<Border Style="{StaticResource Tb.Alert.Warning}"><TextBlock Text="تنبيه تحذير — الكمية المتاحة أقل من المطلوب." Style="{StaticResource Tb.Body}"/></Border>
+<Border Style="{StaticResource Tb.Alert.Danger}"><TextBlock Text="تنبيه خطر — لا يمكن حذف مستند مُرحَّل." Style="{StaticResource Tb.Body}"/></Border>
+<Separator Style="{StaticResource Tb.Separator}"/>
+<TextBlock Text="تبويبات" Style="{StaticResource Tb.Heading}"/>
+<TabControl Style="{StaticResource Tb.TabControl}" Height="110">
+    <TabItem Header="البيانات الأساسية"><TextBlock Text="محتوى التبويب الأول" Style="{StaticResource Tb.Body}" Margin="12"/></TabItem>
+    <TabItem Header="الأرصدة"><TextBlock Text="محتوى التبويب الثاني" Style="{StaticResource Tb.Body}" Margin="12"/></TabItem>
+    <TabItem Header="المرفقات"><TextBlock Text="محتوى التبويب الثالث" Style="{StaticResource Tb.Body}" Margin="12"/></TabItem>
+</TabControl>
+
+    </StackPanel>
+</UserControl>

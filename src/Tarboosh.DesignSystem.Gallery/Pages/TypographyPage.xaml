@@ -1,0 +1,12 @@
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.TypographyPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="الخطوط والنصوص" Style="{StaticResource Tb.Title}" Margin="0,0,0,4"/>
+
+<TextBlock Text="عنوان رئيسي Title" Style="{StaticResource Tb.Title}"/>
+<TextBlock Text="عنوان قسم Heading" Style="{StaticResource Tb.Heading}" Margin="0,12,0,4"/>
+<TextBlock Text="نص أساسي Body — هذا هو حجم النص الافتراضي في الشاشات والنماذج." Style="{StaticResource Tb.Body}"/>
+<TextBlock Text="نص خافت Muted — للملاحظات والوصف الثانوي وأرقام المستندات." Style="{StaticResource Tb.Muted}" Margin="0,6,0,0"/>
+<TextBlock Text="رسالة خطأ Error — تظهر تحت الحقل عند فشل التحقق." Style="{StaticResource Tb.ErrorText}" Margin="0,6,0,0"/>
+
+    </StackPanel>
+</UserControl>

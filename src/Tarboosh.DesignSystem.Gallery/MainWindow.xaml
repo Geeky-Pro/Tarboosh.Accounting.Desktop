@@ -1,0 +1,38 @@
+<Window x:Class="Tarboosh.DesignSystem.Gallery.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tarboosh Design System — Gallery" Width="1180" Height="760" MinWidth="900" MinHeight="560"
+        Background="{DynamicResource Tb.Brush.Surface}" FlowDirection="RightToLeft" FontFamily="{StaticResource Tb.FontFamily}">
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+        <!-- Header: theme + direction switches are live, this is the point of the Gallery -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Background="{DynamicResource Tb.Brush.HeaderBackground}" Padding="16,10">
+            <DockPanel>
+                <TextBlock Text="معرض مكونات Tarboosh" Foreground="White" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Left">
+                    <Button x:Name="ThemeBtn" Content="الوضع الليلي" Style="{StaticResource Tb.Button.Secondary}" Click="OnToggleTheme"/>
+                    <Button x:Name="DirBtn" Content="LTR" Style="{StaticResource Tb.Button.Secondary}" Click="OnToggleDirection"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ListBox x:Name="Nav" Grid.Row="1" Grid.Column="0" Style="{StaticResource Tb.ListBox}" SelectionChanged="OnNavChanged" SelectedIndex="0">
+                <ListBoxItem Tag="ColorsPage" Content="الألوان والهوية" Padding="12,8" />
+                <ListBoxItem Tag="TypographyPage" Content="الخطوط والنصوص" Padding="12,8" />
+                <ListBoxItem Tag="ButtonsPage" Content="الأزرار" Padding="12,8" />
+                <ListBoxItem Tag="InputsPage" Content="حقول الإدخال" Padding="12,8" />
+                <ListBoxItem Tag="SelectionPage" Content="الاختيار والتبديل" Padding="12,8" />
+                <ListBoxItem Tag="DataPage" Content="الجداول والبيانات" Padding="12,8" />
+                <ListBoxItem Tag="LayoutPage" Content="البطاقات والتنبيهات والتخطيط" Padding="12,8" />
+                <ListBoxItem Tag="FormSamplePage" Content="نموذج شاشة كاملة" Padding="12,8" />
+        </ListBox>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <ContentControl x:Name="Host" Margin="24"/>
+        </ScrollViewer>
+
+        <StatusBar Grid.Row="2" Grid.ColumnSpan="2">
+            <TextBlock x:Name="StatusText" Text="Tarboosh.DesignSystem 0.1.0 — كل عنصر هنا يأتي من المكتبة المركزية، لا ستايلات محلية في المعرض."/>
+        </StatusBar>
+    </Grid>
+</Window>
