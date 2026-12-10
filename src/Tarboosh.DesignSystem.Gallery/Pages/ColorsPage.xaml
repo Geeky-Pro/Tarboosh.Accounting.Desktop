@@ -12,5 +12,7 @@
     <Border Style="{StaticResource Tb.Card}"><StackPanel><Border Height="48" Background="{DynamicResource Tb.Brush.Warning}" CornerRadius="6"/><TextBlock Text="Warning" Style="{StaticResource Tb.Body}" Margin="0,8,0,0"/></StackPanel></Border>
 </UniformGrid>
 
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;!-- أي لون بالشاشات يأتي من فرشاة دلالية، أبداً قيمة Hex مباشرة --&gt;&#10;&lt;Border Background=&quot;{DynamicResource Tb.Brush.Surface}&quot;&#10;        BorderBrush=&quot;{DynamicResource Tb.Brush.Border}&quot; BorderThickness=&quot;1&quot;&gt;&#10;    &lt;TextBlock Text=&quot;نص أساسي&quot; Foreground=&quot;{DynamicResource Tb.Brush.Text}&quot;/&gt;&#10;&lt;/Border&gt;&#10;&lt;TextBlock Text=&quot;نص خافت&quot; Foreground=&quot;{DynamicResource Tb.Brush.TextMuted}&quot;/&gt;&#10;&#10;&lt;!-- تبديل الثيم من الكود: كل العناصر تتلون فوراً --&gt;&#10;&lt;!-- ThemeManager.Apply(TbTheme.Dark);  // أو TbTheme.Light --&gt;"/>
     </StackPanel>
 </UserControl>

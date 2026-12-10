@@ -14,5 +14,7 @@
 <ProgressBar Style="{StaticResource Tb.ProgressBar}" Value="65"/>
 <ProgressBar Style="{StaticResource Tb.ProgressBar}" IsIndeterminate="True" Margin="0,10,0,0"/>
 
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;DataGrid Style=&quot;{StaticResource Tb.DataGrid}&quot; ItemsSource=&quot;{Binding Lines}&quot;&#10;          AutoGenerateColumns=&quot;False&quot;&gt;&#10;    &lt;DataGrid.Columns&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الصنف&quot; Binding=&quot;{Binding ItemName}&quot; Width=&quot;*&quot;/&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الكمية&quot; Binding=&quot;{Binding Qty}&quot;/&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الإجمالي&quot; Binding=&quot;{Binding Total}&quot;/&gt;&#10;    &lt;/DataGrid.Columns&gt;&#10;&lt;/DataGrid&gt;&#10;&lt;ProgressBar Style=&quot;{StaticResource Tb.ProgressBar}&quot; Value=&quot;65&quot;/&gt;&#10;&lt;ProgressBar Style=&quot;{StaticResource Tb.ProgressBar}&quot; IsIndeterminate=&quot;True&quot;/&gt;"/>
     </StackPanel>
 </UserControl>

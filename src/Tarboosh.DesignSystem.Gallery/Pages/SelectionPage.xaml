@@ -16,5 +16,7 @@
 <RadioButton Content="السنة المالية: ميلادية" Style="{StaticResource Tb.RadioButton}" IsChecked="True" GroupName="fy"/>
 <RadioButton Content="السنة المالية: هجرية" Style="{StaticResource Tb.RadioButton}" GroupName="fy"/>
 
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;ComboBox Style=&quot;{StaticResource Tb.ComboBox}&quot; SelectedIndex=&quot;0&quot;&gt;&#10;    &lt;ComboBoxItem Content=&quot;نقدي&quot;/&gt;&#10;    &lt;ComboBoxItem Content=&quot;آجل&quot;/&gt;&#10;&lt;/ComboBox&gt;&#10;&lt;DatePicker Style=&quot;{StaticResource Tb.DatePicker}&quot;/&gt;&#10;&lt;CheckBox Content=&quot;تفعيل المراجعة قبل الترحيل&quot; Style=&quot;{StaticResource Tb.CheckBox}&quot;/&gt;&#10;&lt;RadioButton Content=&quot;السنة المالية: ميلادية&quot; Style=&quot;{StaticResource Tb.RadioButton}&quot; IsChecked=&quot;True&quot;/&gt;&#10;&lt;RadioButton Content=&quot;السنة المالية: هجرية&quot; Style=&quot;{StaticResource Tb.RadioButton}&quot;/&gt;"/>
     </StackPanel>
 </UserControl>

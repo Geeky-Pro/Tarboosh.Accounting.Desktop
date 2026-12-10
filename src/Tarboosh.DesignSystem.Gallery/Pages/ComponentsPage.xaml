@@ -26,5 +26,7 @@
                 <Button Content="إضافة عميل" Style="{StaticResource Tb.Button.Primary}"/>
             </ds:EmptyState>
         </Border>
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;!-- أعلى الملف: تعريف نطاق العناصر المركبة --&gt;&#10;&lt;!-- xmlns:ds=&quot;clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem&quot; --&gt;&#10;&#10;&lt;ds:SectionHeader Title=&quot;بيانات العميل&quot; Description=&quot;الحقول الأساسية&quot;/&gt;&#10;&lt;ds:FormField Label=&quot;اسم العميل&quot;&gt;&#10;    &lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot;/&gt;&#10;&lt;/ds:FormField&gt;&#10;&lt;ds:FormField Label=&quot;حد الائتمان&quot; Error=&quot;الحد لا يمكن أن يكون سالباً&quot;&gt;&#10;    &lt;TextBox Style=&quot;{StaticResource Tb.TextBox.Error}&quot;/&gt;&#10;&lt;/ds:FormField&gt;&#10;&lt;ds:SearchBox Placeholder=&quot;ابحث عن عميل أو صنف...&quot;/&gt;&#10;&lt;ds:EmptyState Icon=&quot;{StaticResource Tb.Icon.Search}&quot;&#10;               Title=&quot;لا توجد نتائج&quot; Message=&quot;جرّب كلمة بحث أخرى&quot;/&gt;&#10;&lt;Border Style=&quot;{StaticResource Tb.Badge.Success}&quot;&gt;&#10;    &lt;TextBlock Text=&quot;مُرحّل&quot; Style=&quot;{StaticResource Tb.BadgeText}&quot;/&gt;&#10;&lt;/Border&gt;"/>
     </StackPanel>
 </UserControl>

@@ -9,6 +9,7 @@ public partial class MainWindow : Window
 {
     private readonly Dictionary<string, Func<UserControl>> _factories = new()
     {
+        ["GuidePage"] = () => new GuidePage(),
         ["ColorsPage"] = () => new ColorsPage(),
         ["TypographyPage"] = () => new TypographyPage(),
         ["ButtonsPage"] = () => new ButtonsPage(),

@@ -34,10 +34,11 @@ Tarboosh.DesignSystem/
 │   ├── EmptyState            Icon + title + message + action slot (Title / Message / Icon DPs)
 │   └── SectionHeader         Section title + description (Title / Description DPs)
 ├── Converters/               BooleanToVisibility / NullOrEmptyToVisibility / InverseBoolean
-├── Assets/Fonts/DEXEF.TTF Embedded application font; Tb.FontFamily points at it
-│                             (© 2017 Dexef Co. — added at the owner's request 2026-12-09.
-│                             The .ttf is git-ignored and stays local: the library builds
-│                             and runs without it, falling back to Segoe UI / Tahoma.)
+├── Assets/Fonts/          Embedded fonts (OFL, owner decision 2026-12-11):
+│                             IBM Plex Sans Arabic = Tb.FontFamily (body/UI),
+│                             Cairo = Tb.FontFamily.Heading, Tajawal = Tb.FontFamily.Alt.
+│                             Includes are conditional: without the files the library
+│                             builds and runs, falling back to Segoe UI / Tahoma.
 └── ThemeManager.cs           Apply(TbTheme.Light | Dark) — live palette swap, no restart
 ```
 

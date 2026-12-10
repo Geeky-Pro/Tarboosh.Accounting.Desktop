@@ -17,6 +17,7 @@
         </Border>
 
         <ListBox x:Name="Nav" Grid.Row="1" Grid.Column="0" Style="{StaticResource Tb.ListBox}" SelectionChanged="OnNavChanged" SelectedIndex="0">
+                <ListBoxItem Tag="GuidePage" Content="دليل الاستخدام" Padding="12,8" />
                 <ListBoxItem Tag="ColorsPage" Content="الألوان والهوية" Padding="12,8" />
                 <ListBoxItem Tag="TypographyPage" Content="الخطوط والنصوص" Padding="12,8" />
                 <ListBoxItem Tag="ButtonsPage" Content="الأزرار" Padding="12,8" />

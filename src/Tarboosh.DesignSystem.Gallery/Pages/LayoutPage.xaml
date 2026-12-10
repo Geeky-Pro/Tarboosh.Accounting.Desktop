@@ -14,5 +14,7 @@
     <TabItem Header="المرفقات"><TextBlock Text="محتوى التبويب الثالث" Style="{StaticResource Tb.Body}" Margin="12"/></TabItem>
 </TabControl>
 
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;Border Style=&quot;{StaticResource Tb.Card}&quot;&gt;&#10;    &lt;TextBlock Text=&quot;محتوى البطاقة&quot; Style=&quot;{StaticResource Tb.Body}&quot;/&gt;&#10;&lt;/Border&gt;&#10;&lt;Border Style=&quot;{StaticResource Tb.Alert.Success}&quot;&gt;&lt;TextBlock Text=&quot;تم الحفظ بنجاح&quot;/&gt;&lt;/Border&gt;&#10;&lt;Border Style=&quot;{StaticResource Tb.Alert.Warning}&quot;&gt;&lt;TextBlock Text=&quot;تنبيه: راجع البيانات&quot;/&gt;&lt;/Border&gt;&#10;&lt;Border Style=&quot;{StaticResource Tb.Alert.Danger}&quot;&gt;&lt;TextBlock Text=&quot;خطأ: تعذر الترحيل&quot;/&gt;&lt;/Border&gt;&#10;&lt;Separator Style=&quot;{StaticResource Tb.Separator}&quot;/&gt;&#10;&lt;TabControl Style=&quot;{StaticResource Tb.TabControl}&quot;&gt;&#10;    &lt;TabItem Header=&quot;البيانات الأساسية&quot;/&gt;&#10;    &lt;TabItem Header=&quot;الأرصدة&quot;/&gt;&#10;&lt;/TabControl&gt;"/>
     </StackPanel>
 </UserControl>

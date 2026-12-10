@@ -16,5 +16,7 @@
             <StackPanel Margin="10"><Path Data="{StaticResource Tb.Icon.Refresh}" Fill="{DynamicResource Tb.Brush.Text}" Width="26" Height="26" Stretch="Uniform" HorizontalAlignment="Center"/><TextBlock Text="تحديث" Style="{StaticResource Tb.Muted}" TextAlignment="Center" Margin="0,6,0,0"/></StackPanel>
             <StackPanel Margin="10"><Path Data="{StaticResource Tb.Icon.Filter}" Fill="{DynamicResource Tb.Brush.Text}" Width="26" Height="26" Stretch="Uniform" HorizontalAlignment="Center"/><TextBlock Text="تصفية" Style="{StaticResource Tb.Muted}" TextAlignment="Center" Margin="0,6,0,0"/></StackPanel>
         </UniformGrid>
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;!-- الأيقونة هندسة جاهزة، واللون من فرشاة دلالية --&gt;&#10;&lt;Path Data=&quot;{StaticResource Tb.Icon.Save}&quot; Width=&quot;24&quot; Height=&quot;24&quot;&#10;      Fill=&quot;{DynamicResource Tb.Brush.Primary}&quot;/&gt;&#10;&lt;Path Data=&quot;{StaticResource Tb.Icon.Delete}&quot; Width=&quot;24&quot; Height=&quot;24&quot;&#10;      Fill=&quot;{DynamicResource Tb.Brush.Danger}&quot;/&gt;&#10;&lt;!-- المتاح: Save Add Edit Delete Search Close Check&#10;     Warning Info Print Refresh Filter --&gt;"/>
     </StackPanel>
 </UserControl>

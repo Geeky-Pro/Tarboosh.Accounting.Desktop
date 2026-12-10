@@ -1,8 +1,12 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- Typography: application font is the embedded Dexef ERP (Assets/Fonts/DEXEF.TTF,
-         added 2026-12-09 at the owner's request); Segoe UI / Tahoma are fallbacks for
-         glyphs the font does not carry. -->
-    <FontFamily x:Key="Tb.FontFamily">/Tarboosh.DesignSystem;component/Assets/Fonts/DEXEF.TTF#Dexef ERP, Segoe UI, Tahoma</FontFamily>
+    <!-- Typography (owner decision 2026-12-11): three embedded open fonts.
+         IBM Plex Sans Arabic = body/UI (true weights, best small-size reading),
+         Cairo = headings/display, Tajawal = alternative. Files live in
+         Assets/Fonts/ (OFL); folder pack URI picks every weight in the folder.
+         Segoe UI / Tahoma are fallbacks until the font files are present. -->
+    <FontFamily x:Key="Tb.FontFamily">/Tarboosh.DesignSystem;component/Assets/Fonts/#IBM Plex Sans Arabic, Segoe UI, Tahoma</FontFamily>
+    <FontFamily x:Key="Tb.FontFamily.Heading">/Tarboosh.DesignSystem;component/Assets/Fonts/#Cairo, Segoe UI, Tahoma</FontFamily>
+    <FontFamily x:Key="Tb.FontFamily.Alt">/Tarboosh.DesignSystem;component/Assets/Fonts/#Tajawal, Segoe UI, Tahoma</FontFamily>
     <FontFamily x:Key="Tb.FontFamily.Fallback">Segoe UI, Tahoma</FontFamily>
     <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Tb.FontSize.Xs">11</sys:Double>
     <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Tb.FontSize.Sm">12.5</sys:Double>

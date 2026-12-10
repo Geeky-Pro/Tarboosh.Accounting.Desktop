@@ -12,11 +12,21 @@
     <Description>Central WPF design system for Tarboosh projects: tokens, Light/Dark themes and shared control styles.</Description>
   </PropertyGroup>
 
-  <!-- Embedded application font (Dexef ERP, Regular). Referenced from Tokens.xaml
-       as Tb.FontFamily via its pack URI. The .ttf is NOT tracked in git (binary,
-       local only — see .gitignore); when the file is absent the include is skipped
-       and Tb.FontFamily falls back to Segoe UI / Tahoma. -->
+  <!-- Embedded fonts (owner decision 2026-12-11): IBM Plex Sans Arabic (body),
+       Cairo (headings), Tajawal (alternative) — all OFL, files in Assets/Fonts/.
+       Referenced from Tokens.xaml via folder pack URIs. Each include is
+       conditional: when a file is absent the build still succeeds and the
+       font tokens fall back to Segoe UI / Tahoma. -->
   <ItemGroup>
-    <Resource Include="Assets\Fonts\DEXEF.TTF" Condition="Exists('Assets\Fonts\DEXEF.TTF')" />
+    <Resource Include="Assets\Fonts\IBMPlexSansArabic-Regular.ttf" Condition="Exists('Assets\Fonts\IBMPlexSansArabic-Regular.ttf')" />
+    <Resource Include="Assets\Fonts\IBMPlexSansArabic-Medium.ttf" Condition="Exists('Assets\Fonts\IBMPlexSansArabic-Medium.ttf')" />
+    <Resource Include="Assets\Fonts\IBMPlexSansArabic-SemiBold.ttf" Condition="Exists('Assets\Fonts\IBMPlexSansArabic-SemiBold.ttf')" />
+    <Resource Include="Assets\Fonts\IBMPlexSansArabic-Bold.ttf" Condition="Exists('Assets\Fonts\IBMPlexSansArabic-Bold.ttf')" />
+    <Resource Include="Assets\Fonts\Cairo-Regular.ttf" Condition="Exists('Assets\Fonts\Cairo-Regular.ttf')" />
+    <Resource Include="Assets\Fonts\Cairo-SemiBold.ttf" Condition="Exists('Assets\Fonts\Cairo-SemiBold.ttf')" />
+    <Resource Include="Assets\Fonts\Cairo-Bold.ttf" Condition="Exists('Assets\Fonts\Cairo-Bold.ttf')" />
+    <Resource Include="Assets\Fonts\Tajawal-Regular.ttf" Condition="Exists('Assets\Fonts\Tajawal-Regular.ttf')" />
+    <Resource Include="Assets\Fonts\Tajawal-Medium.ttf" Condition="Exists('Assets\Fonts\Tajawal-Medium.ttf')" />
+    <Resource Include="Assets\Fonts\Tajawal-Bold.ttf" Condition="Exists('Assets\Fonts\Tajawal-Bold.ttf')" />
   </ItemGroup>
 </Project>

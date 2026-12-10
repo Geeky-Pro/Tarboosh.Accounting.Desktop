@@ -18,5 +18,7 @@
 </StackPanel>
 <TextBlock Text="القاعدة: زر Primary واحد فقط في كل شاشة — هو الإجراء الرئيسي. الحذف دائماً Danger ولا يكون الافتراضي أبداً." Style="{StaticResource Tb.Muted}" Margin="0,16,0,0"/>
 
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;Button Content=&quot;حفظ&quot; Style=&quot;{StaticResource Tb.Button.Primary}&quot;/&gt;&#10;&lt;Button Content=&quot;ترحيل&quot; Style=&quot;{StaticResource Tb.Button.Accent}&quot;/&gt;&#10;&lt;Button Content=&quot;إلغاء&quot; Style=&quot;{StaticResource Tb.Button.Secondary}&quot;/&gt;&#10;&lt;Button Content=&quot;معاينة&quot; Style=&quot;{StaticResource Tb.Button.Ghost}&quot;/&gt;&#10;&lt;Button Content=&quot;حذف&quot; Style=&quot;{StaticResource Tb.Button.Danger}&quot;/&gt;&#10;&lt;Button Content=&quot;معطّل&quot; Style=&quot;{StaticResource Tb.Button.Primary}&quot; IsEnabled=&quot;False&quot;/&gt;&#10;&lt;!-- القاعدة: Primary واحد فقط بكل شاشة، والحذف دائماً Danger --&gt;"/>
     </StackPanel>
 </UserControl>

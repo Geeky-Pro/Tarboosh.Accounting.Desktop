@@ -19,5 +19,7 @@
     <Button Content="حذف" Style="{StaticResource Tb.Button.Danger}"/>
 </StackPanel>
 
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;!-- تركيب شاشة نموذج كاملة من مكونات المكتبة فقط --&gt;&#10;&lt;Border Style=&quot;{StaticResource Tb.Card}&quot;&gt;&#10;    &lt;Grid&gt;&#10;        &lt;TextBlock Text=&quot;اسم العميل&quot; Style=&quot;{StaticResource Tb.FieldLabel}&quot;/&gt;&#10;        &lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot;/&gt;&#10;        &lt;CheckBox Content=&quot;عميل نشط&quot; Style=&quot;{StaticResource Tb.CheckBox}&quot;/&gt;&#10;    &lt;/Grid&gt;&#10;&lt;/Border&gt;&#10;&lt;StackPanel Orientation=&quot;Horizontal&quot;&gt;&#10;    &lt;Button Content=&quot;حفظ&quot; Style=&quot;{StaticResource Tb.Button.Primary}&quot;/&gt;&#10;    &lt;Button Content=&quot;إلغاء&quot; Style=&quot;{StaticResource Tb.Button.Secondary}&quot;/&gt;&#10;    &lt;Button Content=&quot;حذف&quot; Style=&quot;{StaticResource Tb.Button.Danger}&quot;/&gt;&#10;&lt;/StackPanel&gt;"/>
     </StackPanel>
 </UserControl>

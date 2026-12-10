@@ -17,5 +17,7 @@
     </StackPanel>
 </Grid>
 
+<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
+<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;TextBlock Text=&quot;اسم العميل&quot; Style=&quot;{StaticResource Tb.FieldLabel}&quot;/&gt;&#10;&lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot; Text=&quot;{Binding CustomerName}&quot;/&gt;&#10;&#10;&lt;TextBlock Text=&quot;حقل بخطأ&quot; Style=&quot;{StaticResource Tb.FieldLabel}&quot;/&gt;&#10;&lt;TextBox Style=&quot;{StaticResource Tb.TextBox.Error}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;هذا الحقل مطلوب&quot; Style=&quot;{StaticResource Tb.ErrorText}&quot;/&gt;&#10;&#10;&lt;PasswordBox Style=&quot;{StaticResource Tb.PasswordBox}&quot;/&gt;&#10;&lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot; Height=&quot;84&quot;&#10;         TextWrapping=&quot;Wrap&quot; AcceptsReturn=&quot;True&quot;/&gt;"/>
     </StackPanel>
 </UserControl>
