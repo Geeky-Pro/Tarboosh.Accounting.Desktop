@@ -178,9 +178,12 @@ Selected / ReadOnly / Error / Loading — أي حالة لا تنطبق تُذك
    داخلية مباشرة أبداً.
 5. ممنوع أي لون سداسي (Hex) خارج طبقة البدائية والدلالية — يُعتبر خطأ
    مراجعة ويُرفض بالفحص الآلي المخطط (سكربت يفحص ملفات XAML).
-6. ممنوع `x:Name` على جذر أي UserControl مركّب — يكسر أسماء العناصر
-   داخل محتواه بخطأ MC3093 (اكتُشف 2026-12-11 ببطاقة ControlExample).
-   الربط الداخلي يكون بـ `RelativeSource AncestorType` لا `ElementName`.
+6. أي عنصر مركّب له محتوى خارجي (Content) يكون **Templated Control**
+   (يرث ContentControl وقالبُه بملف ستايلات) لا UserControl — لأن
+   UserControl يكسر أسماء العناصر داخل محتواه بخطأ MC3093 حتى بعد
+   حذف `x:Name` من جذره (تأكد 2026-12-11: بقي الخطأ، وانحل بالتحويل
+   لقوالب على نمط WPF UI نفسه). العناصر بلا محتوى خارجي (SearchBox
+   وSectionHeader) تبقى UserControl بربط `RelativeSource AncestorType`.
 
 ---
 

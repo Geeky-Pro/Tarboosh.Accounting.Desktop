@@ -3,6 +3,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Theme.xaml" />
+                <ResourceDictionary Source="/Tarboosh.DesignSystem.Gallery;component/Controls/ControlExample.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

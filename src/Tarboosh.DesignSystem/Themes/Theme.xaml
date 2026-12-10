@@ -14,6 +14,8 @@
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Feedback.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Controls/Scroll.xaml" />
         <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Components.xaml" />
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Controls/FormField.xaml" />
+        <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Controls/EmptyState.xaml" />
     </ResourceDictionary.MergedDictionaries>
     <conv:BooleanToVisibilityConverter x:Key="Tb.Converter.BoolToVisibility" />
     <conv:NullOrEmptyToVisibilityConverter x:Key="Tb.Converter.NullOrEmptyToVisibility" />
