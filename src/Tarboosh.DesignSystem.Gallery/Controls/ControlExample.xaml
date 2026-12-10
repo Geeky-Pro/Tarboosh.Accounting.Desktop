@@ -1,19 +1,19 @@
 <UserControl x:Class="Tarboosh.DesignSystem.Gallery.Controls.ControlExample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Name="Root">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Tarboosh.DesignSystem.Gallery.Controls"
+            >
     <!-- Gallery example card, modelled on the WPF UI (lepoco) ControlExample:
          header, live example in a card, collapsible source code beneath it. -->
     <StackPanel>
-        <TextBlock Text="{Binding HeaderText, ElementName=Root}"
+        <TextBlock Text="{Binding HeaderText, RelativeSource={RelativeSource AncestorType={x:Type local:ControlExample}}}"
                    FontFamily="{DynamicResource Tb.FontFamily}"
                    FontSize="{DynamicResource Tb.FontSize.Md}" FontWeight="SemiBold"
                    Foreground="{DynamicResource Tb.Brush.Text}" Margin="0,0,0,8"
-                   Visibility="{Binding HeaderText, ElementName=Root, Converter={StaticResource Tb.Converter.NullOrEmptyToVisibility}}"/>
+                   Visibility="{Binding HeaderText, RelativeSource={RelativeSource AncestorType={x:Type local:ControlExample}}, Converter={StaticResource Tb.Converter.NullOrEmptyToVisibility}}"/>
         <Border Background="{DynamicResource Tb.Brush.Surface}"
                 BorderBrush="{DynamicResource Tb.Brush.Border}" BorderThickness="1,1,1,0"
                 CornerRadius="8,8,0,0" Padding="16">
-            <ContentPresenter Content="{Binding ExampleContent, ElementName=Root}"/>
+            <ContentPresenter Content="{Binding ExampleContent, RelativeSource={RelativeSource AncestorType={x:Type local:ControlExample}}}"/>
         </Border>
         <Border Background="{DynamicResource Tb.Brush.SurfaceAlt}"
                 BorderBrush="{DynamicResource Tb.Brush.Border}" BorderThickness="1"
@@ -24,13 +24,13 @@
                                FontFamily="{DynamicResource Tb.FontFamily}"
                                Foreground="{DynamicResource Tb.Brush.Text}"/>
                     <TextBox Style="{DynamicResource Tb.CodeBlock}"
-                             Text="{Binding XamlCode, ElementName=Root, Mode=OneWay}"/>
-                    <StackPanel Visibility="{Binding CsharpCode, ElementName=Root, Converter={StaticResource Tb.Converter.NullOrEmptyToVisibility}}">
+                             Text="{Binding XamlCode, RelativeSource={RelativeSource AncestorType={x:Type local:ControlExample}}, Mode=OneWay}"/>
+                    <StackPanel Visibility="{Binding CsharpCode, RelativeSource={RelativeSource AncestorType={x:Type local:ControlExample}}, Converter={StaticResource Tb.Converter.NullOrEmptyToVisibility}}">
                         <TextBlock Text="C#" FontWeight="SemiBold" Margin="0,16,0,6"
                                    FontFamily="{DynamicResource Tb.FontFamily}"
                                    Foreground="{DynamicResource Tb.Brush.Text}"/>
                         <TextBox Style="{DynamicResource Tb.CodeBlock}"
-                                 Text="{Binding CsharpCode, ElementName=Root, Mode=OneWay}"/>
+                                 Text="{Binding CsharpCode, RelativeSource={RelativeSource AncestorType={x:Type local:ControlExample}}, Mode=OneWay}"/>
                     </StackPanel>
                 </StackPanel>
             </Expander>

@@ -1,15 +1,15 @@
-<UserControl x:Class="Tarboosh.DesignSystem.Controls.FormField" x:Name="Root"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<UserControl x:Class="Tarboosh.DesignSystem.Controls.FormField"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Tarboosh.DesignSystem.Controls">
     <Grid>
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="{Binding Label, ElementName=Root}" Style="{DynamicResource Tb.FieldLabel}"/>
-        <ContentPresenter Grid.Row="1" Content="{Binding Content, ElementName=Root}"/>
-        <TextBlock Grid.Row="2" Text="{Binding Error, ElementName=Root}" Margin="0,2,0,0">
+        <TextBlock Grid.Row="0" Text="{Binding Label, RelativeSource={RelativeSource AncestorType={x:Type local:FormField}}}" Style="{DynamicResource Tb.FieldLabel}"/>
+        <ContentPresenter Grid.Row="1" Content="{Binding Content, RelativeSource={RelativeSource AncestorType={x:Type local:FormField}}}"/>
+        <TextBlock Grid.Row="2" Text="{Binding Error, RelativeSource={RelativeSource AncestorType={x:Type local:FormField}}}" Margin="0,2,0,0">
             <TextBlock.Style>
                 <Style TargetType="TextBlock" BasedOn="{StaticResource Tb.ErrorText}">
                     <Style.Triggers>
-                        <DataTrigger Binding="{Binding Error, ElementName=Root}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
-                        <DataTrigger Binding="{Binding Error, ElementName=Root}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Error, RelativeSource={RelativeSource AncestorType={x:Type local:FormField}}}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Error, RelativeSource={RelativeSource AncestorType={x:Type local:FormField}}}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
                     </Style.Triggers>
                 </Style>
             </TextBlock.Style>
