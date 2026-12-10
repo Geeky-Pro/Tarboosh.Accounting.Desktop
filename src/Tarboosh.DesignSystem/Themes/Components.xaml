@@ -9,7 +9,7 @@
 <Style x:Key="Tb.Badge.Warning" TargetType="Border" BasedOn="{StaticResource Tb.Badge}"><Setter Property="Background" Value="{DynamicResource Tb.Brush.Warning}"/></Style>
 <Style x:Key="Tb.Badge.Info" TargetType="Border" BasedOn="{StaticResource Tb.Badge}"><Setter Property="Background" Value="{DynamicResource Tb.Brush.Primary}"/></Style>
 <Style x:Key="Tb.BadgeText" TargetType="TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource Tb.Brush.OnAccent}"/><Setter Property="FontSize" Value="{StaticResource Tb.FontSize.Xs}"/><Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource Tb.Brush.OnAccent}"/><Setter Property="FontSize" Value="{DynamicResource Tb.FontSize.Xs}"/><Setter Property="FontWeight" Value="SemiBold"/>
 </Style>
 <Style x:Key="Tb.BadgeText.Neutral" TargetType="TextBlock" BasedOn="{StaticResource Tb.BadgeText}"><Setter Property="Foreground" Value="{DynamicResource Tb.Brush.Text}"/></Style>
 <Style x:Key="Tb.Chip" TargetType="Border" BasedOn="{StaticResource Tb.Badge}">

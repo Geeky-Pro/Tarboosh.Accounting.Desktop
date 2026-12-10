@@ -47,7 +47,10 @@ Tarboosh.DesignSystem/
   with host-app resources.
 - Variants are suffixes: `Tb.Button.Danger`, `Tb.TextBox.Error`,
   `Tb.Badge.Success`, `Tb.ProgressBar.Small`.
-- Colours in styles/screens are **always** `{DynamicResource Tb.Brush.*}`.
+- Token values in styles are **always** `{DynamicResource Tb.*}` (colours,
+  fonts, sizes, spacing) — required for live theme/density switching and
+  for the VS XAML designer, which rejects StaticResource in Setter.Value
+  (XDG001C). `BasedOn` is the one exception: it stays StaticResource.
   Hard-coding a hex value outside `Primitives.xaml` / `Colors.*.xaml` is a bug.
 - Sizes come from tokens (`Tb.FontSize.*`, `Tb.Radius.*`, spacing scale
   4 / 8 / 12 / 16 / 24 / 32) — no magic numbers in screens.
