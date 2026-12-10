@@ -1,5 +1,9 @@
 # Tarboosh.DesignSystem — structure
 
+> The governing plan (references, token/color/type/layout rules, component
+> waves, roadmap and open founder decisions) lives in
+> [DESIGN_SYSTEM_PLAN.md](DESIGN_SYSTEM_PLAN.md).
+
 A layered WPF design system. Each layer only depends on the layers above it;
 a screen in any host app should only ever touch layers 2–5, never layer 0–1
 values directly.
@@ -30,7 +34,7 @@ Tarboosh.DesignSystem/
 │   ├── EmptyState            Icon + title + message + action slot (Title / Message / Icon DPs)
 │   └── SectionHeader         Section title + description (Title / Description DPs)
 ├── Converters/               BooleanToVisibility / NullOrEmptyToVisibility / InverseBoolean
-├── Assets/Fonts/DexefERP.ttf Embedded application font; Tb.FontFamily points at it
+├── Assets/Fonts/DEXEF.TTF Embedded application font; Tb.FontFamily points at it
 │                             (© 2017 Dexef Co. — added at the owner's request 2026-12-09.
 │                             The .ttf is git-ignored and stays local: the library builds
 │                             and runs without it, falling back to Segoe UI / Tahoma.)

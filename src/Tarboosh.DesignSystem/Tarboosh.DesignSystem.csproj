@@ -17,6 +17,6 @@
        local only — see .gitignore); when the file is absent the include is skipped
        and Tb.FontFamily falls back to Segoe UI / Tahoma. -->
   <ItemGroup>
-    <Resource Include="Assets\Fonts\DexefERP.ttf" Condition="Exists('Assets\Fonts\DexefERP.ttf')" />
+    <Resource Include="Assets\Fonts\DEXEF.TTF" Condition="Exists('Assets\Fonts\DEXEF.TTF')" />
   </ItemGroup>
 </Project>

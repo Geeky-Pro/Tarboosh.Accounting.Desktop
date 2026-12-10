@@ -1,8 +1,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- Typography: application font is the embedded Dexef ERP (Assets/Fonts/DexefERP.ttf,
+    <!-- Typography: application font is the embedded Dexef ERP (Assets/Fonts/DEXEF.TTF,
          added 2026-12-09 at the owner's request); Segoe UI / Tahoma are fallbacks for
          glyphs the font does not carry. -->
-    <FontFamily x:Key="Tb.FontFamily">/Tarboosh.DesignSystem;component/Assets/Fonts/DexefERP.ttf#Dexef ERP, Segoe UI, Tahoma</FontFamily>
+    <FontFamily x:Key="Tb.FontFamily">/Tarboosh.DesignSystem;component/Assets/Fonts/DEXEF.TTF#Dexef ERP, Segoe UI, Tahoma</FontFamily>
     <FontFamily x:Key="Tb.FontFamily.Fallback">Segoe UI, Tahoma</FontFamily>
     <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Tb.FontSize.Xs">11</sys:Double>
     <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Tb.FontSize.Sm">12.5</sys:Double>
