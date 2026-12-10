@@ -5,7 +5,7 @@
     <Setter Property="Padding" Value="{DynamicResource Tb.Padding.Button}"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Foreground" Value="{DynamicResource Tb.Brush.OnAccent}"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{StaticResource Tb.Radius.Md}" Padding="{TemplateBinding Padding}">
+        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource Tb.Radius.Md}" Padding="{TemplateBinding Padding}">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.85"/></Trigger>
