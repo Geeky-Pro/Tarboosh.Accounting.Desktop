@@ -1,22 +1,29 @@
-<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.GuidePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.GuidePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Tarboosh.DesignSystem.Gallery.Controls"
+             xmlns:ds="clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem">
     <StackPanel>
-        <TextBlock Text="دليل الاستخدام" Style="{StaticResource Tb.Title}" Margin="0,0,0,4"/>
-        <TextBlock Text="كيف يستهلك أي مشروع من مشاريع Tarboosh نظام التصميم ذا: خطوتا إعداد، وبعدها كل العناصر جاهزة بمفاتيح Tb.* — وكل صفحة بالمعرض فيها مثال حي وطريقة استخدامه بالكود." Style="{StaticResource Tb.Body}"/>
-
-        <TextBlock Text="الإعداد" Style="{StaticResource Tb.Heading}" Margin="0,20,0,8"/>
-        <TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;!-- ١) مرجع مشروع المكتبة Tarboosh.DesignSystem من مشروع التطبيق --&gt;&#10;&lt;!-- ٢) في App.xaml: ادمج Theme.xaml فقط — هو يجلب كل الطبقات --&gt;&#10;&lt;Application.Resources&gt;&#10;    &lt;ResourceDictionary&gt;&#10;        &lt;ResourceDictionary.MergedDictionaries&gt;&#10;            &lt;ResourceDictionary Source=&quot;/Tarboosh.DesignSystem;component/Themes/Theme.xaml&quot;/&gt;&#10;        &lt;/ResourceDictionary.MergedDictionaries&gt;&#10;    &lt;/ResourceDictionary&gt;&#10;&lt;/Application.Resources&gt;"/>
-
-        <TextBlock Text="تبديل الثيم" Style="{StaticResource Tb.Heading}" Margin="0,20,0,8"/>
-        <TextBox Style="{StaticResource Tb.CodeBlock}" Text="// تبديل الثيم حياً من أي مكان بالتطبيق&#10;ThemeManager.Apply(TbTheme.Dark);    // الوضع الليلي&#10;ThemeManager.Apply(TbTheme.Light);   // الوضع النهاري&#10;var current = ThemeManager.Current;  // الثيم الحالي"/>
-
-        <TextBlock Text="استخدام العناصر" Style="{StaticResource Tb.Heading}" Margin="0,20,0,8"/>
-        <TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;!-- استخدم الستايلات الجاهزة بمفاتيح Tb.* --&gt;&#10;&lt;Button Content=&quot;حفظ&quot; Style=&quot;{StaticResource Tb.Button.Primary}&quot;/&gt;&#10;&lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;عنوان&quot; Style=&quot;{StaticResource Tb.Heading}&quot;/&gt;&#10;&#10;&lt;!-- الألوان دائماً فرش دلالية بـ DynamicResource --&gt;&#10;&lt;Border Background=&quot;{DynamicResource Tb.Brush.Surface}&quot;/&gt;"/>
-
-        <TextBlock Text="القواعد الذهبية" Style="{StaticResource Tb.Heading}" Margin="0,20,0,8"/>
-        <TextBlock Text="١) لا ألوان Hex بالشاشات أبداً — فرش Tb.Brush.* بـ DynamicResource فقط، عشان تبديل الثيم يشتغل حياً." Style="{StaticResource Tb.Body}"/>
-        <TextBlock Text="٢) لا أحجام ولا مسافات مخترعة — التوكنز: خطوط Tb.FontSize.* وزوايا Tb.Radius.* وشبكة مسافات 4/8/12/16/24/32." Style="{StaticResource Tb.Body}" Margin="0,6,0,0"/>
-        <TextBlock Text="٣) الخطوط: IBM Plex Sans Arabic للنصوص، Cairo للعناوين، Tajawal بديل — كلها مضمّنة بالمكتبة." Style="{StaticResource Tb.Body}" Margin="0,6,0,0"/>
-        <TextBlock Text="٤) زر Primary واحد بكل شاشة، والحذف دائماً Danger، ومعنى ألوان الحالة ثابت: أخضر مكتمل، كهرماني انتظار، أحمر خطأ." Style="{StaticResource Tb.Body}" Margin="0,6,0,0"/>
-        <TextBlock Text="٥) كل عنصر جديد يُضاف للمعرض بنفس الدفعة اللي يُبنى فيها — المعرض هو التوثيق الحي." Style="{StaticResource Tb.Body}" Margin="0,6,0,0"/>
+<controls:ControlExample HeaderText="الإعداد — خطوتان فقط" Margin="0" XamlCode="&lt;Application.Resources&gt;&#10;    &lt;ResourceDictionary&gt;&#10;        &lt;ResourceDictionary.MergedDictionaries&gt;&#10;            &lt;ResourceDictionary Source=&quot;/Tarboosh.DesignSystem;component/Themes/Theme.xaml&quot;/&gt;&#10;        &lt;/ResourceDictionary.MergedDictionaries&gt;&#10;    &lt;/ResourceDictionary&gt;&#10;&lt;/Application.Resources&gt;">
+<TextBlock Text="مرجع مشروع المكتبة Tarboosh.DesignSystem، ثم ادمج Theme.xaml في App.xaml — هو يجلب كل الطبقات: التوكنز والثيم والستايلات والأيقونات والخطوط." Style="{DynamicResource Tb.Body}"/>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="تبديل الثيم" Margin="0,32,0,0" XamlCode="&lt;!-- الألوان بالشاشات فرش دلالية بـ DynamicResource --&gt;&#10;&lt;Border Background=&quot;{DynamicResource Tb.Brush.Surface}&quot;/&gt;" CsharpCode="ThemeManager.Apply(TbTheme.Dark);    // الوضع الليلي&#10;ThemeManager.Apply(TbTheme.Light);   // الوضع النهاري&#10;var current = ThemeManager.Current;  // الثيم الحالي">
+<TextBlock Text="التبديل حي وفوري على كل العناصر المعروضة، دون إعادة تشغيل." Style="{DynamicResource Tb.Body}"/>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="استخدام العناصر" Margin="0,32,0,0" XamlCode="&lt;Button Content=&quot;حفظ&quot; Style=&quot;{StaticResource Tb.Button.Primary}&quot;/&gt;&#10;&lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;عنوان&quot; Style=&quot;{StaticResource Tb.Heading}&quot;/&gt;">
+<StackPanel Orientation="Horizontal">
+    <Button Content="حفظ" Style="{DynamicResource Tb.Button.Primary}"/>
+    <TextBox Style="{DynamicResource Tb.TextBox}" Width="220" Margin="12,0,0,0" Text="حقل جاهز"/>
+</StackPanel>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="القواعد الذهبية" Margin="0,32,0,0" XamlCode="&lt;!-- القواعد كاملة في DESIGN_SYSTEM_PLAN.md داخل المكتبة --&gt;">
+<StackPanel>
+    <TextBlock Text="١) لا ألوان Hex بالشاشات أبداً — فرش Tb.Brush.* بـ DynamicResource فقط." Style="{DynamicResource Tb.Body}"/>
+    <TextBlock Text="٢) لا أحجام ولا مسافات مخترعة — التوكنز وشبكة مسافات 4/8/12/16/24/32." Style="{DynamicResource Tb.Body}" Margin="0,6,0,0"/>
+    <TextBlock Text="٣) الخطوط: IBM Plex Sans Arabic للنصوص، Cairo للعناوين، Tajawal بديل." Style="{DynamicResource Tb.Body}" Margin="0,6,0,0"/>
+    <TextBlock Text="٤) زر Primary واحد بكل شاشة، والحذف دائماً Danger، ومعنى ألوان الحالة ثابت." Style="{DynamicResource Tb.Body}" Margin="0,6,0,0"/>
+    <TextBlock Text="٥) كل عنصر جديد يُضاف للمعرض بنفس الدفعة — المعرض هو التوثيق الحي." Style="{DynamicResource Tb.Body}" Margin="0,6,0,0"/>
+</StackPanel>
+</controls:ControlExample>
     </StackPanel>
 </UserControl>

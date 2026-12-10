@@ -1,36 +1,36 @@
-<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.TypographyPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.TypographyPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Tarboosh.DesignSystem.Gallery.Controls"
+             xmlns:ds="clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem">
     <StackPanel>
-        <TextBlock Text="الخطوط والنصوص" Style="{StaticResource Tb.Title}" Margin="0,0,0,4"/>
-
-<TextBlock Text="عنوان رئيسي Title" Style="{StaticResource Tb.Title}"/>
-<TextBlock Text="عنوان قسم Heading" Style="{StaticResource Tb.Heading}" Margin="0,12,0,4"/>
-<TextBlock Text="نص أساسي Body — هذا هو حجم النص الافتراضي في الشاشات والنماذج." Style="{StaticResource Tb.Body}"/>
-<TextBlock Text="نص خافت Muted — للملاحظات والوصف الثانوي وأرقام المستندات." Style="{StaticResource Tb.Muted}" Margin="0,6,0,0"/>
-<TextBlock Text="رسالة خطأ Error — تظهر تحت الحقل عند فشل التحقق." Style="{StaticResource Tb.ErrorText}" Margin="0,6,0,0"/>
-        <Border Style="{StaticResource Tb.Card}" Margin="0,18,0,0">
-            <StackPanel>
-                <TextBlock Text="خط النصوص — IBM Plex Sans Arabic" Style="{StaticResource Tb.Heading}"/>
-                <TextBlock Text="فاتورة مبيعات نقدية — محلات الطربوش السلوى لمواد البناء والأدوات الصحية والكهربائية" Style="{StaticResource Tb.Body}" FontSize="16"/>
-                <TextBlock Text="Sales Invoice 279 — Total 6,900.00 YER — 0123456789" Style="{StaticResource Tb.Body}" FontSize="16" Margin="0,6,0,0"/>
-                <TextBlock Text="أوزان حقيقية: Regular وMedium وSemiBold وBold — خط الواجهات والنماذج والجداول." Style="{StaticResource Tb.Muted}" Margin="0,8,0,0"/>
-            </StackPanel>
-        </Border>
-        <Border Style="{StaticResource Tb.Card}" Margin="0,12,0,0">
-            <StackPanel>
-                <TextBlock Text="خط العناوين — Cairo" Style="{StaticResource Tb.Heading}"/>
-                <TextBlock Text="فاتورة مبيعات نقدية — محلات الطربوش السلوى" FontFamily="{DynamicResource Tb.FontFamily.Heading}" FontSize="20" Foreground="{DynamicResource Tb.Brush.Text}"/>
-                <TextBlock Text="عناوين الشاشات والأقسام والأرقام الكبيرة — شخصية واضحة بأوزان Regular وSemiBold وBold." Style="{StaticResource Tb.Muted}" Margin="0,8,0,0"/>
-            </StackPanel>
-        </Border>
-        <Border Style="{StaticResource Tb.Card}" Margin="0,12,0,0">
-            <StackPanel>
-                <TextBlock Text="الخط البديل — Tajawal" Style="{StaticResource Tb.Heading}"/>
-                <TextBlock Text="فاتورة مبيعات نقدية — محلات الطربوش السلوى لمواد البناء" FontFamily="{DynamicResource Tb.FontFamily.Alt}" FontSize="16" Foreground="{DynamicResource Tb.Brush.Text}"/>
-                <TextBlock Text="بديل خفيف متاح عبر Tb.FontFamily.Alt عند الحاجة." Style="{StaticResource Tb.Muted}" Margin="0,8,0,0"/>
-            </StackPanel>
-        </Border>
-
-<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
-<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;TextBlock Text=&quot;عنوان رئيسي&quot; Style=&quot;{StaticResource Tb.Title}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;عنوان قسم&quot; Style=&quot;{StaticResource Tb.Heading}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;نص أساسي&quot; Style=&quot;{StaticResource Tb.Body}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;ملاحظة خافتة&quot; Style=&quot;{StaticResource Tb.Muted}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;رسالة خطأ&quot; Style=&quot;{StaticResource Tb.ErrorText}&quot;/&gt;&#10;&#10;&lt;!-- الخطوط: Tb.FontFamily = IBM Plex Sans Arabic (النصوص)&#10;     Tb.FontFamily.Heading = Cairo (العناوين) | Tb.FontFamily.Alt = Tajawal --&gt;&#10;&lt;TextBlock Text=&quot;بخط Tajawal&quot; FontFamily=&quot;{DynamicResource Tb.FontFamily.Alt}&quot;/&gt;"/>
+<controls:ControlExample HeaderText="سلم النصوص" Margin="0" XamlCode="&lt;TextBlock Text=&quot;عنوان رئيسي&quot; Style=&quot;{StaticResource Tb.Title}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;عنوان قسم&quot; Style=&quot;{StaticResource Tb.Heading}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;نص أساسي&quot; Style=&quot;{StaticResource Tb.Body}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;ملاحظة خافتة&quot; Style=&quot;{StaticResource Tb.Muted}&quot;/&gt;&#10;&lt;TextBlock Text=&quot;رسالة خطأ&quot; Style=&quot;{StaticResource Tb.ErrorText}&quot;/&gt;">
+<StackPanel>
+    <TextBlock Text="عنوان رئيسي Title" Style="{DynamicResource Tb.Title}"/>
+    <TextBlock Text="عنوان قسم Heading" Style="{DynamicResource Tb.Heading}" Margin="0,12,0,4"/>
+    <TextBlock Text="نص أساسي Body — هذا هو حجم النص الافتراضي في الشاشات والنماذج." Style="{DynamicResource Tb.Body}"/>
+    <TextBlock Text="نص خافت Muted — للملاحظات والوصف الثانوي وأرقام المستندات." Style="{DynamicResource Tb.Muted}" Margin="0,6,0,0"/>
+    <TextBlock Text="رسالة خطأ Error — تظهر تحت الحقل عند فشل التحقق." Style="{DynamicResource Tb.ErrorText}" Margin="0,6,0,0"/>
+</StackPanel>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="خط النصوص — IBM Plex Sans Arabic" Margin="0,32,0,0" XamlCode="&lt;!-- Tb.FontFamily هو الافتراضي بكل الستايلات، لا حاجة لتعيينه يدوياً --&gt;&#10;&lt;TextBlock Text=&quot;نص&quot; FontFamily=&quot;{DynamicResource Tb.FontFamily}&quot;/&gt;">
+<StackPanel>
+    <TextBlock Text="فاتورة مبيعات نقدية — محلات الطربوش السلوى لمواد البناء والأدوات الصحية والكهربائية" Style="{DynamicResource Tb.Body}" FontSize="16"/>
+    <TextBlock Text="Sales Invoice 279 — Total 6,900.00 YER — 0123456789" Style="{DynamicResource Tb.Body}" FontSize="16" Margin="0,6,0,0"/>
+    <TextBlock Text="أوزان حقيقية: Regular وMedium وSemiBold وBold — خط الواجهات والنماذج والجداول." Style="{DynamicResource Tb.Muted}" Margin="0,8,0,0"/>
+</StackPanel>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="خط العناوين — Cairo" Margin="0,32,0,0" XamlCode="&lt;TextBlock Text=&quot;عنوان&quot; FontFamily=&quot;{DynamicResource Tb.FontFamily.Heading}&quot;/&gt;">
+<StackPanel>
+    <TextBlock Text="فاتورة مبيعات نقدية — محلات الطربوش السلوى" FontFamily="{DynamicResource Tb.FontFamily.Heading}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource Tb.Brush.Text}"/>
+    <TextBlock Text="عناوين الشاشات والأقسام — شخصية واضحة بأوزان Regular وSemiBold وBold." Style="{DynamicResource Tb.Muted}" Margin="0,8,0,0"/>
+</StackPanel>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="الخط البديل — Tajawal" Margin="0,32,0,0" XamlCode="&lt;TextBlock Text=&quot;نص بديل&quot; FontFamily=&quot;{DynamicResource Tb.FontFamily.Alt}&quot;/&gt;">
+<StackPanel>
+    <TextBlock Text="فاتورة مبيعات نقدية — محلات الطربوش السلوى لمواد البناء" FontFamily="{DynamicResource Tb.FontFamily.Alt}" FontSize="16" Foreground="{DynamicResource Tb.Brush.Text}"/>
+    <TextBlock Text="بديل خفيف متاح عند الحاجة عبر Tb.FontFamily.Alt." Style="{DynamicResource Tb.Muted}" Margin="0,8,0,0"/>
+</StackPanel>
+</controls:ControlExample>
     </StackPanel>
 </UserControl>

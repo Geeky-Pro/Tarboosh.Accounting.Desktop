@@ -1,0 +1,36 @@
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Tarboosh.DesignSystem.Gallery.Controls">
+    <StackPanel>
+        <controls:ControlExample HeaderText="الثيم"
+            XamlCode="&lt;!-- التبديل من الكود --&gt;"
+            CsharpCode="ThemeManager.Apply(TbTheme.Dark);   // ليلي&#10;ThemeManager.Apply(TbTheme.Light);  // نهاري">
+            <StackPanel>
+                <RadioButton x:Name="LightRadio" Content="فاتح" GroupName="Theme" IsChecked="True"
+                             Style="{DynamicResource Tb.RadioButton}" Checked="OnThemeChecked"/>
+                <RadioButton x:Name="DarkRadio" Content="ليلي" GroupName="Theme" Margin="0,8,0,0"
+                             Style="{DynamicResource Tb.RadioButton}" Checked="OnThemeChecked"/>
+            </StackPanel>
+        </controls:ControlExample>
+
+        <controls:ControlExample HeaderText="اتجاه الواجهة" Margin="0,32,0,0"
+            XamlCode="&lt;Window FlowDirection=&quot;RightToLeft&quot; /&gt;  &lt;!-- عربي --&gt;&#10;&lt;Window FlowDirection=&quot;LeftToRight&quot; /&gt;  &lt;!-- إنجليزي --&gt;">
+            <StackPanel>
+                <RadioButton x:Name="RtlRadio" Content="من اليمين لليسار (عربي)" GroupName="Direction" IsChecked="True"
+                             Style="{DynamicResource Tb.RadioButton}" Checked="OnDirectionChecked"/>
+                <RadioButton x:Name="LtrRadio" Content="من اليسار لليمين (إنجليزي)" GroupName="Direction" Margin="0,8,0,0"
+                             Style="{DynamicResource Tb.RadioButton}" Checked="OnDirectionChecked"/>
+            </StackPanel>
+        </controls:ControlExample>
+
+        <controls:ControlExample HeaderText="حول" Margin="0,32,0,0"
+            XamlCode="&lt;!-- Tarboosh.DesignSystem 0.1.0 — .NET 10 WPF --&gt;">
+            <StackPanel>
+                <TextBlock Text="Tarboosh.DesignSystem 0.1.0" Style="{DynamicResource Tb.Heading}"/>
+                <TextBlock Text="مكتبة نظام التصميم المركزية لمشاريع Tarboosh — توكنز وثيمات وعناصر، بمعرض حي على نمط WPF UI Gallery."
+                           Style="{DynamicResource Tb.Body}"/>
+            </StackPanel>
+        </controls:ControlExample>
+    </StackPanel>
+</UserControl>

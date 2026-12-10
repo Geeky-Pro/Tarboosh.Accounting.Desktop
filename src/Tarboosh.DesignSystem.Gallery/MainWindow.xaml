@@ -1,41 +1,68 @@
 <Window x:Class="Tarboosh.DesignSystem.Gallery.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Tarboosh Design System — Gallery" Width="1180" Height="760" MinWidth="900" MinHeight="560"
-        Background="{DynamicResource Tb.Brush.Surface}" FlowDirection="RightToLeft" FontFamily="{StaticResource Tb.FontFamily}">
+        Title="Tarboosh Design System — Gallery" Width="1280" Height="820" MinWidth="960" MinHeight="600"
+        Background="{DynamicResource Tb.Brush.SurfaceAlt}" FlowDirection="RightToLeft"
+        FontFamily="{DynamicResource Tb.FontFamily}">
+    <!-- Gallery shell modelled on WPF UI (lepoco): collapsible categorized
+         navigation with search, breadcrumb + page header, content area. -->
     <Grid>
-        <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="SidebarColumn" Width="264"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 
-        <!-- Header: theme + direction switches are live, this is the point of the Gallery -->
-        <Border Grid.Row="0" Grid.ColumnSpan="2" Background="{DynamicResource Tb.Brush.HeaderBackground}" Padding="16,10">
+        <!-- Navigation pane -->
+        <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource Tb.Brush.Surface}"
+                BorderBrush="{DynamicResource Tb.Brush.Border}" BorderThickness="0,0,1,0">
             <DockPanel>
-                <TextBlock Text="معرض مكونات Tarboosh" Foreground="White" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Left">
-                    <Button x:Name="ThemeBtn" Content="الوضع الليلي" Style="{StaticResource Tb.Button.Secondary}" Click="OnToggleTheme"/>
-                    <Button x:Name="DirBtn" Content="LTR" Style="{StaticResource Tb.Button.Secondary}" Click="OnToggleDirection"/>
-                </StackPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="16,16,16,8">
+                    <Button x:Name="CollapseBtn" DockPanel.Dock="Left" Style="{DynamicResource Tb.Button.Ghost}"
+                            Padding="8,6" Click="OnToggleSidebar" ToolTip="طيّ القائمة / توسيعها">
+                        <Path Data="{DynamicResource Tb.Icon.Menu}" Width="18" Height="18" Stretch="Uniform"
+                              Fill="{DynamicResource Tb.Brush.Text}"/>
+                    </Button>
+                    <StackPanel x:Name="BrandPanel" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="معرض مكونات Tarboosh" FontFamily="{DynamicResource Tb.FontFamily.Heading}"
+                                   FontSize="{DynamicResource Tb.FontSize.Lg}" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Tb.Brush.Text}"/>
+                        <TextBlock Text="Tarboosh.DesignSystem 0.1.0" Style="{DynamicResource Tb.Muted}"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <Grid x:Name="SearchPanel" DockPanel.Dock="Top" Margin="16,8,16,12">
+                    <TextBox x:Name="SearchBox" Style="{DynamicResource Tb.TextBox}"
+                             TextChanged="OnSearchChanged" Padding="30,5,8,5"/>
+                    <Path Data="{DynamicResource Tb.Icon.Search}" Width="15" Height="15" Stretch="Uniform"
+                          Fill="{DynamicResource Tb.Brush.TextMuted}" HorizontalAlignment="Right"
+                          VerticalAlignment="Center" Margin="0,0,9,0" IsHitTestVisible="False"/>
+                    <TextBlock x:Name="SearchHint" Text="ابحث عن عنصر... (Ctrl+F)" IsHitTestVisible="False"
+                               Foreground="{DynamicResource Tb.Brush.TextMuted}" VerticalAlignment="Center" Margin="34,0,0,0"/>
+                </Grid>
+
+                <Button x:Name="ThemeBtn" DockPanel.Dock="Bottom" Margin="16,8,16,16"
+                        Content="الوضع الليلي" Style="{DynamicResource Tb.Button.Secondary}" Click="OnToggleTheme"/>
+
+                <ListBox x:Name="Nav" Style="{DynamicResource Tb.ListBox}" BorderThickness="0"
+                         Background="Transparent" SelectionChanged="OnNavChanged"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
             </DockPanel>
         </Border>
 
-        <ListBox x:Name="Nav" Grid.Row="1" Grid.Column="0" Style="{StaticResource Tb.ListBox}" SelectionChanged="OnNavChanged" SelectedIndex="0">
-                <ListBoxItem Tag="GuidePage" Content="دليل الاستخدام" Padding="12,8" />
-                <ListBoxItem Tag="ColorsPage" Content="الألوان والهوية" Padding="12,8" />
-                <ListBoxItem Tag="TypographyPage" Content="الخطوط والنصوص" Padding="12,8" />
-                <ListBoxItem Tag="ButtonsPage" Content="الأزرار" Padding="12,8" />
-                <ListBoxItem Tag="InputsPage" Content="حقول الإدخال" Padding="12,8" />
-                <ListBoxItem Tag="SelectionPage" Content="الاختيار والتبديل" Padding="12,8" />
-                <ListBoxItem Tag="DataPage" Content="الجداول والبيانات" Padding="12,8" />
-                <ListBoxItem Tag="LayoutPage" Content="البطاقات والتنبيهات والتخطيط" Padding="12,8" />
-                <ListBoxItem Tag="FormSamplePage" Content="نموذج شاشة كاملة" Padding="12,8" />
-                <ListBoxItem Tag="IconsPage" Content="الأيقونات" Padding="12,8" />
-                <ListBoxItem Tag="ComponentsPage" Content="العناصر المركبة" Padding="12,8" />
-        </ListBox>
+        <!-- Content -->
+        <Grid Grid.Row="0" Grid.Column="1">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Margin="36,28,36,4">
+                <TextBlock x:Name="Breadcrumb" Style="{DynamicResource Tb.Muted}"/>
+                <TextBlock x:Name="PageTitle" Style="{DynamicResource Tb.Title}" Margin="0,4,0,0"/>
+                <TextBlock x:Name="PageDescription" Style="{DynamicResource Tb.Muted}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+            <ScrollViewer Grid.Row="1" Style="{DynamicResource Tb.ScrollViewer}" Padding="36,16,36,32">
+                <ContentControl x:Name="Host"/>
+            </ScrollViewer>
+        </Grid>
 
-        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto">
-            <ContentControl x:Name="Host" Margin="24"/>
-        </ScrollViewer>
-
-        <StatusBar Grid.Row="2" Grid.ColumnSpan="2">
-            <TextBlock x:Name="StatusText" Text="Tarboosh.DesignSystem 0.1.0 — كل عنصر هنا يأتي من المكتبة المركزية، لا ستايلات محلية في المعرض."/>
+        <StatusBar Grid.Row="1" Grid.ColumnSpan="2" Style="{DynamicResource Tb.StatusBar}">
+            <TextBlock x:Name="StatusText" Text="Tarboosh.DesignSystem 0.1.0"/>
         </StatusBar>
     </Grid>
 </Window>

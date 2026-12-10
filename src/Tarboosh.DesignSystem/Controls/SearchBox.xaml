@@ -4,6 +4,9 @@
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <TextBox Grid.Column="0" Style="{DynamicResource Tb.TextBox}"
                  Text="{Binding Text, ElementName=Root, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Grid.Column="0" Text="{Binding Placeholder, ElementName=Root}" IsHitTestVisible="False"
+                   Foreground="{DynamicResource Tb.Brush.TextMuted}" VerticalAlignment="Center" Margin="10,0,0,0"
+                   Visibility="{Binding Text, ElementName=Root, Converter={StaticResource Tb.Converter.InverseNullOrEmptyToVisibility}}"/>
         <Button Grid.Column="1" Content="×" Style="{DynamicResource Tb.Button.Ghost}" Padding="10,4" Margin="4,0,0,0" Click="OnClear"/>
     </Grid>
 </UserControl>

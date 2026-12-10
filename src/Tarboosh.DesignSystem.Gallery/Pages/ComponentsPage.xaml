@@ -1,32 +1,37 @@
-<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.ComponentsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.ComponentsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Tarboosh.DesignSystem.Gallery.Controls"
              xmlns:ds="clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem">
     <StackPanel>
-        <TextBlock Text="العناصر المركبة والشارات" Style="{StaticResource Tb.Title}" Margin="0,0,0,4"/>
-        <TextBlock Text="شارات الحالة Badges" Style="{StaticResource Tb.Heading}" Margin="0,8,0,8"/>
-        <StackPanel Orientation="Horizontal">
-            <Border Style="{StaticResource Tb.Badge.Success}" Margin="0,0,8,0"><TextBlock Text="مُرحَّلة" Style="{StaticResource Tb.BadgeText}"/></Border>
-            <Border Style="{StaticResource Tb.Badge.Warning}" Margin="0,0,8,0"><TextBlock Text="بانتظار المراجعة" Style="{StaticResource Tb.BadgeText}"/></Border>
-            <Border Style="{StaticResource Tb.Badge.Danger}" Margin="0,0,8,0"><TextBlock Text="مرفوضة" Style="{StaticResource Tb.BadgeText}"/></Border>
-            <Border Style="{StaticResource Tb.Badge.Info}" Margin="0,0,8,0"><TextBlock Text="مسودة" Style="{StaticResource Tb.BadgeText}"/></Border>
-            <Border Style="{StaticResource Tb.Badge}"><TextBlock Text="أرشيف" Style="{StaticResource Tb.BadgeText.Neutral}"/></Border>
-        </StackPanel>
-
-        <ds:SectionHeader Title="حقل نموذج كامل FormField" Description="عنوان + حقل إدخال + رسالة خطأ في عنصر واحد — جرّب كتابة الخطأ من الكود ويظهر ويختفي وحده." Margin="0,22,0,8"/>
-        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-            <ds:FormField Grid.Column="0" Label="اسم العميل"><TextBox Text="محلات الطربوش" Style="{StaticResource Tb.TextBox}"/></ds:FormField>
-            <ds:FormField Grid.Column="2" Label="حد الائتمان" Error="الحد يجب أن يكون أكبر من صفر"><TextBox Text="0" Style="{StaticResource Tb.TextBox.Error}"/></ds:FormField>
-        </Grid>
-
-        <ds:SectionHeader Title="صندوق بحث SearchBox" Description="حقل بحث مع زر مسح مدمج." Margin="0,22,0,8"/>
-        <ds:SearchBox Width="340" HorizontalAlignment="Left"/>
-
-        <ds:SectionHeader Title="حالة فارغة EmptyState" Description="للقوائم الفارغة ونتائج البحث الصفرية." Margin="0,22,0,8"/>
-        <Border Style="{StaticResource Tb.Card}">
-            <ds:EmptyState Icon="{StaticResource Tb.Icon.Search}" Title="لا توجد نتائج" Message="جرّب تعديل كلمات البحث أو إضافة سجل جديد.">
-                <Button Content="إضافة عميل" Style="{StaticResource Tb.Button.Primary}"/>
-            </ds:EmptyState>
-        </Border>
-<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
-<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;!-- أعلى الملف: تعريف نطاق العناصر المركبة --&gt;&#10;&lt;!-- xmlns:ds=&quot;clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem&quot; --&gt;&#10;&#10;&lt;ds:SectionHeader Title=&quot;بيانات العميل&quot; Description=&quot;الحقول الأساسية&quot;/&gt;&#10;&lt;ds:FormField Label=&quot;اسم العميل&quot;&gt;&#10;    &lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot;/&gt;&#10;&lt;/ds:FormField&gt;&#10;&lt;ds:FormField Label=&quot;حد الائتمان&quot; Error=&quot;الحد لا يمكن أن يكون سالباً&quot;&gt;&#10;    &lt;TextBox Style=&quot;{StaticResource Tb.TextBox.Error}&quot;/&gt;&#10;&lt;/ds:FormField&gt;&#10;&lt;ds:SearchBox Placeholder=&quot;ابحث عن عميل أو صنف...&quot;/&gt;&#10;&lt;ds:EmptyState Icon=&quot;{StaticResource Tb.Icon.Search}&quot;&#10;               Title=&quot;لا توجد نتائج&quot; Message=&quot;جرّب كلمة بحث أخرى&quot;/&gt;&#10;&lt;Border Style=&quot;{StaticResource Tb.Badge.Success}&quot;&gt;&#10;    &lt;TextBlock Text=&quot;مُرحّل&quot; Style=&quot;{StaticResource Tb.BadgeText}&quot;/&gt;&#10;&lt;/Border&gt;"/>
+<controls:ControlExample HeaderText="شارات الحالة Badges" Margin="0" XamlCode="&lt;Border Style=&quot;{StaticResource Tb.Badge.Success}&quot;&gt;&#10;    &lt;TextBlock Text=&quot;مُرحّل&quot; Style=&quot;{StaticResource Tb.BadgeText}&quot;/&gt;&#10;&lt;/Border&gt;">
+<StackPanel Orientation="Horizontal">
+    <Border Style="{DynamicResource Tb.Badge.Success}" Margin="0,0,8,0"><TextBlock Text="مُرحّل" Style="{DynamicResource Tb.BadgeText}"/></Border>
+    <Border Style="{DynamicResource Tb.Badge.Warning}" Margin="0,0,8,0"><TextBlock Text="بانتظار المراجعة" Style="{DynamicResource Tb.BadgeText}"/></Border>
+    <Border Style="{DynamicResource Tb.Badge.Danger}" Margin="0,0,8,0"><TextBlock Text="مرفوض" Style="{DynamicResource Tb.BadgeText}"/></Border>
+    <Border Style="{DynamicResource Tb.Badge.Info}" Margin="0,0,8,0"><TextBlock Text="مسودة" Style="{DynamicResource Tb.BadgeText}"/></Border>
+    <Border Style="{DynamicResource Tb.Badge}"><TextBlock Text="أرشيف" Style="{DynamicResource Tb.BadgeText.Neutral}"/></Border>
+</StackPanel>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="حقل نموذج FormField — تسمية وخطأ موحّدان" Margin="0,32,0,0" XamlCode="&lt;!-- أعلى الملف: xmlns:ds=&quot;clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem&quot; --&gt;&#10;&lt;ds:FormField Label=&quot;اسم العميل&quot;&gt;&#10;    &lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot;/&gt;&#10;&lt;/ds:FormField&gt;&#10;&lt;ds:FormField Label=&quot;حد الائتمان&quot; Error=&quot;الحد لا يمكن أن يكون سالباً&quot;&gt;&#10;    &lt;TextBox Style=&quot;{StaticResource Tb.TextBox.Error}&quot;/&gt;&#10;&lt;/ds:FormField&gt;">
+<Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <ds:FormField Grid.Column="0" Label="اسم العميل"><TextBox Style="{DynamicResource Tb.TextBox}" Text="محلات الطربوش"/></ds:FormField>
+    <ds:FormField Grid.Column="2" Label="حد الائتمان" Error="الحد لا يمكن أن يكون سالباً"><TextBox Style="{DynamicResource Tb.TextBox.Error}" Text="-500"/></ds:FormField>
+</Grid>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="بحث فوري SearchBox" Margin="0,32,0,0" XamlCode="&lt;ds:SearchBox Placeholder=&quot;ابحث عن عميل أو صنف...&quot;/&gt;">
+<ds:SearchBox Placeholder="ابحث عن عميل أو صنف..." MaxWidth="460" HorizontalAlignment="Left"/>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="عنوان قسم وحالة فارغة" Margin="0,32,0,0" XamlCode="&lt;ds:SectionHeader Title=&quot;بيانات العميل&quot; Description=&quot;الحقول الأساسية&quot;/&gt;&#10;&lt;ds:EmptyState Icon=&quot;{StaticResource Tb.Icon.Search}&quot;&#10;               Title=&quot;لا توجد نتائج&quot; Message=&quot;جرّب كلمة بحث أخرى&quot;/&gt;">
+<StackPanel>
+    <ds:SectionHeader Title="بيانات العميل" Description="الحقول الأساسية لتعريف العميل"/>
+    <Border Style="{DynamicResource Tb.Card}" Margin="0,12,0,0">
+        <ds:EmptyState Icon="{DynamicResource Tb.Icon.Search}" Title="لا توجد نتائج" Message="جرّب كلمة بحث أخرى أو أضف عميلاً جديداً">
+            <Button Content="إضافة عميل" Style="{DynamicResource Tb.Button.Primary}"/>
+        </ds:EmptyState>
+    </Border>
+</StackPanel>
+</controls:ControlExample>
     </StackPanel>
 </UserControl>

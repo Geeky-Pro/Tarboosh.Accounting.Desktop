@@ -1,0 +1,18 @@
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Border CornerRadius="10" Padding="28,24" Background="{DynamicResource Tb.Brush.Accent}">
+            <StackPanel>
+                <TextBlock Text="نظام تصميم Tarboosh" FontFamily="{DynamicResource Tb.FontFamily.Heading}"
+                           FontSize="28" FontWeight="Bold" Foreground="{DynamicResource Tb.Brush.OnAccent}"/>
+                <TextBlock Text="مكتبة مكونات WPF مركزية لكل مشاريع Tarboosh: توكنز وثيمات فاتح/ليلي وعناصر جاهزة بالعربية RTL وخطوط مضمّنة. كل صفحة بالمعرض مثال حي وبجواره كوده."
+                           Foreground="{DynamicResource Tb.Brush.OnAccent}" FontSize="{DynamicResource Tb.FontSize.Md}"
+                           TextWrapping="Wrap" Margin="0,8,0,0" MaxWidth="720" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="تصنيفات المعرض" Style="{DynamicResource Tb.Heading}" Margin="0,28,0,12"/>
+        <WrapPanel x:Name="CardsPanel"/>
+    </StackPanel>
+</UserControl>

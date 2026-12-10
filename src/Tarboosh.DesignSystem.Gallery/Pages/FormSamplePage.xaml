@@ -1,25 +1,32 @@
-<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.FormSamplePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.FormSamplePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Tarboosh.DesignSystem.Gallery.Controls"
+             xmlns:ds="clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem">
     <StackPanel>
-        <TextBlock Text="نموذج شاشة كاملة" Style="{StaticResource Tb.Title}" Margin="0,0,0,4"/>
-
-<TextBlock Text="تركيب واقعي بنفس مكونات المعرض: نموذج عميل مصغّر — هذا هو شكل أي شاشة جديدة قبل كتابة أي ستايل محلي." Style="{StaticResource Tb.Muted}" Margin="0,0,0,16"/>
-<Border Style="{StaticResource Tb.Card}">
-    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-          <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="اسم العميل" Style="{StaticResource Tb.FieldLabel}"/><TextBox Grid.Row="0" Grid.Column="1" Text="محلات الطربوش السلوى" Style="{StaticResource Tb.TextBox}"/>
-        <TextBlock Grid.Row="0" Grid.Column="3" Text="نوع التعامل" Style="{StaticResource Tb.FieldLabel}"/><ComboBox Grid.Row="0" Grid.Column="4" Style="{StaticResource Tb.ComboBox}" SelectedIndex="0"><ComboBoxItem Content="نقداً وآجل"/><ComboBoxItem Content="نقداً فقط"/></ComboBox>
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="رقم الجوال" Style="{StaticResource Tb.FieldLabel}"/><TextBox Grid.Row="1" Grid.Column="1" Text="770000000" Style="{StaticResource Tb.TextBox}"/>
-        <TextBlock Grid.Row="1" Grid.Column="3" Text="حد الائتمان" Style="{StaticResource Tb.FieldLabel}"/><TextBox Grid.Row="1" Grid.Column="4" Text="500000" Style="{StaticResource Tb.TextBox}"/>
-        <CheckBox Grid.Row="2" Grid.Column="1" Content="عميل نشط" Style="{StaticResource Tb.CheckBox}" IsChecked="True"/>
-    </Grid>
-</Border>
-<StackPanel Orientation="Horizontal">
-    <Button Content="حفظ" Style="{StaticResource Tb.Button.Primary}"/>
-    <Button Content="إلغاء" Style="{StaticResource Tb.Button.Secondary}"/>
-    <Button Content="حذف" Style="{StaticResource Tb.Button.Danger}"/>
+<controls:ControlExample HeaderText="شاشة عميل — تركيب كامل من مكونات المكتبة" Margin="0" XamlCode="&lt;Border Style=&quot;{StaticResource Tb.Card}&quot;&gt;&#10;    &lt;Grid&gt;&#10;        &lt;TextBlock Text=&quot;اسم العميل&quot; Style=&quot;{StaticResource Tb.FieldLabel}&quot;/&gt;&#10;        &lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot;/&gt;&#10;        &lt;CheckBox Content=&quot;عميل نشط&quot; Style=&quot;{StaticResource Tb.CheckBox}&quot;/&gt;&#10;    &lt;/Grid&gt;&#10;&lt;/Border&gt;&#10;&lt;StackPanel Orientation=&quot;Horizontal&quot;&gt;&#10;    &lt;Button Content=&quot;حفظ&quot; Style=&quot;{StaticResource Tb.Button.Primary}&quot;/&gt;&#10;    &lt;Button Content=&quot;إلغاء&quot; Style=&quot;{StaticResource Tb.Button.Secondary}&quot;/&gt;&#10;    &lt;Button Content=&quot;حذف&quot; Style=&quot;{StaticResource Tb.Button.Danger}&quot;/&gt;&#10;&lt;/StackPanel&gt;">
+<StackPanel>
+    <Border Style="{DynamicResource Tb.Card}">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="اسم العميل" Style="{DynamicResource Tb.FieldLabel}"/>
+            <TextBox Grid.Row="0" Grid.Column="1" Style="{DynamicResource Tb.TextBox}" Text="محلات الطربوش السلوى"/>
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="نوع التعامل" Style="{DynamicResource Tb.FieldLabel}"/>
+            <ComboBox Grid.Row="0" Grid.Column="4" Style="{DynamicResource Tb.ComboBox}" SelectedIndex="0"><ComboBoxItem Content="نقدي"/><ComboBoxItem Content="آجل"/></ComboBox>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="رقم الجوال" Style="{DynamicResource Tb.FieldLabel}" Margin="0,12,0,4"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Style="{DynamicResource Tb.TextBox}" Margin="0,12,0,0"/>
+            <TextBlock Grid.Row="1" Grid.Column="3" Text="حد الائتمان" Style="{DynamicResource Tb.FieldLabel}" Margin="0,12,0,4"/>
+            <TextBox Grid.Row="1" Grid.Column="4" Style="{DynamicResource Tb.TextBox}" Margin="0,12,0,0" Text="0"/>
+            <CheckBox Grid.Row="2" Grid.Column="1" Content="عميل نشط" Style="{DynamicResource Tb.CheckBox}" Margin="0,14,0,0" IsChecked="True"/>
+        </Grid>
+    </Border>
+    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+        <Button Content="حفظ" Style="{DynamicResource Tb.Button.Primary}"/>
+        <Button Content="إلغاء" Style="{DynamicResource Tb.Button.Secondary}" Margin="8,0,0,0"/>
+        <Button Content="حذف" Style="{DynamicResource Tb.Button.Danger}" Margin="8,0,0,0"/>
+    </StackPanel>
 </StackPanel>
-
-<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
-<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;!-- تركيب شاشة نموذج كاملة من مكونات المكتبة فقط --&gt;&#10;&lt;Border Style=&quot;{StaticResource Tb.Card}&quot;&gt;&#10;    &lt;Grid&gt;&#10;        &lt;TextBlock Text=&quot;اسم العميل&quot; Style=&quot;{StaticResource Tb.FieldLabel}&quot;/&gt;&#10;        &lt;TextBox Style=&quot;{StaticResource Tb.TextBox}&quot;/&gt;&#10;        &lt;CheckBox Content=&quot;عميل نشط&quot; Style=&quot;{StaticResource Tb.CheckBox}&quot;/&gt;&#10;    &lt;/Grid&gt;&#10;&lt;/Border&gt;&#10;&lt;StackPanel Orientation=&quot;Horizontal&quot;&gt;&#10;    &lt;Button Content=&quot;حفظ&quot; Style=&quot;{StaticResource Tb.Button.Primary}&quot;/&gt;&#10;    &lt;Button Content=&quot;إلغاء&quot; Style=&quot;{StaticResource Tb.Button.Secondary}&quot;/&gt;&#10;    &lt;Button Content=&quot;حذف&quot; Style=&quot;{StaticResource Tb.Button.Danger}&quot;/&gt;&#10;&lt;/StackPanel&gt;"/>
+</controls:ControlExample>
     </StackPanel>
 </UserControl>

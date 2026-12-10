@@ -1,20 +1,24 @@
-<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.DataPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<UserControl x:Class="Tarboosh.DesignSystem.Gallery.Pages.DataPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Tarboosh.DesignSystem.Gallery.Controls"
+             xmlns:ds="clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem">
     <StackPanel>
-        <TextBlock Text="الجداول والبيانات" Style="{StaticResource Tb.Title}" Margin="0,0,0,4"/>
-
-<DataGrid Style="{StaticResource Tb.DataGrid}" Height="220">
+<controls:ControlExample HeaderText="جدول بيانات" Margin="0" XamlCode="&lt;DataGrid Style=&quot;{StaticResource Tb.DataGrid}&quot; ItemsSource=&quot;{Binding Lines}&quot;&#10;          AutoGenerateColumns=&quot;False&quot;&gt;&#10;    &lt;DataGrid.Columns&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الصنف&quot; Binding=&quot;{Binding ItemName}&quot; Width=&quot;*&quot;/&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الكمية&quot; Binding=&quot;{Binding Qty}&quot;/&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الإجمالي&quot; Binding=&quot;{Binding Total}&quot;/&gt;&#10;    &lt;/DataGrid.Columns&gt;&#10;&lt;/DataGrid&gt;">
+<DataGrid Style="{DynamicResource Tb.DataGrid}" Height="200" AutoGenerateColumns="False">
     <DataGrid.Columns>
-        <DataGridTextColumn Header="رقم الفاتورة" Width="110"/><DataGridTextColumn Header="العميل" Width="*"/>
-        <DataGridTextColumn Header="التاريخ" Width="110"/><DataGridTextColumn Header="الإجمالي" Width="120"/>
-        <DataGridTextColumn Header="الحالة" Width="100"/>
+        <DataGridTextColumn Header="الصنف" Width="*"/>
+        <DataGridTextColumn Header="الكمية" Width="90"/>
+        <DataGridTextColumn Header="السعر" Width="110"/>
+        <DataGridTextColumn Header="الإجمالي" Width="120"/>
     </DataGrid.Columns>
 </DataGrid>
-<TextBlock Text="الجدول أعلاه بلا بيانات مقصوداً في النسخة الأولى — الصفوف التجريبية تُضاف مع أول نموذج بيانات. لاحظ تناوب ألوان الصفوف وخطوط الشبكة الأفقية فقط." Style="{StaticResource Tb.Muted}" Margin="0,8,0,16"/>
-<TextBlock Text="جارٍ التحميل" Style="{StaticResource Tb.Heading}"/>
-<ProgressBar Style="{StaticResource Tb.ProgressBar}" Value="65"/>
-<ProgressBar Style="{StaticResource Tb.ProgressBar}" IsIndeterminate="True" Margin="0,10,0,0"/>
-
-<TextBlock Text="طريقة الاستخدام" Style="{StaticResource Tb.Heading}" Margin="0,24,0,8"/>
-<TextBox Style="{StaticResource Tb.CodeBlock}" Text="&lt;DataGrid Style=&quot;{StaticResource Tb.DataGrid}&quot; ItemsSource=&quot;{Binding Lines}&quot;&#10;          AutoGenerateColumns=&quot;False&quot;&gt;&#10;    &lt;DataGrid.Columns&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الصنف&quot; Binding=&quot;{Binding ItemName}&quot; Width=&quot;*&quot;/&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الكمية&quot; Binding=&quot;{Binding Qty}&quot;/&gt;&#10;        &lt;DataGridTextColumn Header=&quot;الإجمالي&quot; Binding=&quot;{Binding Total}&quot;/&gt;&#10;    &lt;/DataGrid.Columns&gt;&#10;&lt;/DataGrid&gt;&#10;&lt;ProgressBar Style=&quot;{StaticResource Tb.ProgressBar}&quot; Value=&quot;65&quot;/&gt;&#10;&lt;ProgressBar Style=&quot;{StaticResource Tb.ProgressBar}&quot; IsIndeterminate=&quot;True&quot;/&gt;"/>
+</controls:ControlExample>
+<controls:ControlExample HeaderText="أشرطة التقدم" Margin="0,32,0,0" XamlCode="&lt;ProgressBar Style=&quot;{StaticResource Tb.ProgressBar}&quot; Value=&quot;65&quot;/&gt;&#10;&lt;ProgressBar Style=&quot;{StaticResource Tb.ProgressBar}&quot; IsIndeterminate=&quot;True&quot;/&gt;">
+<StackPanel>
+    <ProgressBar Style="{DynamicResource Tb.ProgressBar}" Value="65"/>
+    <ProgressBar Style="{DynamicResource Tb.ProgressBar}" IsIndeterminate="True" Margin="0,12,0,0"/>
+</StackPanel>
+</controls:ControlExample>
     </StackPanel>
 </UserControl>
