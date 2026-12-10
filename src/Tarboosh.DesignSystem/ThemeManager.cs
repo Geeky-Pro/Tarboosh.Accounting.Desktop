@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Windows;
 
 namespace Tarboosh.DesignSystem;
@@ -22,7 +23,7 @@ public static class ThemeManager
         Replace(dicts, target);
     }
 
-    private static bool Replace(ResourceDictionaryCollection dicts, Uri target)
+    private static bool Replace(Collection<ResourceDictionary> dicts, Uri target)
     {
         for (int i = 0; i < dicts.Count; i++)
         {
