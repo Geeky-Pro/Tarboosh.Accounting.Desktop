@@ -11,8 +11,15 @@ namespace Tarboosh.Accounting.Desktop.Screens;
 /// </summary>
 public partial class DashboardView : UserControl
 {
-    private readonly Func<string, object?, ValueTask<ScreenOpenResult>> _openScreen;
-    private readonly Func<InvoiceParameters> _nextInvoice;
+    private readonly Func<string, object?, ValueTask<ScreenOpenResult>>? _openScreen;
+    private readonly Func<InvoiceParameters>? _nextInvoice;
+
+    // Parameterless constructor satisfies the catalog's TView constraint;
+    // the registered ViewFactory always uses the constructor below.
+    public DashboardView()
+    {
+        InitializeComponent();
+    }
 
     public DashboardView(
         Func<string, object?, ValueTask<ScreenOpenResult>> openScreen,
@@ -24,11 +31,11 @@ public partial class DashboardView : UserControl
     }
 
     private async void CompanyInfo_Click(object sender, RoutedEventArgs e)
-        => await _openScreen("company-info", null);
+        => await _openScreen!("company-info", null);
 
     private async void NewSalesInvoice_Click(object sender, RoutedEventArgs e)
-        => await _openScreen("sales-invoice", _nextInvoice());
+        => await _openScreen!("sales-invoice", _nextInvoice!());
 
     private async void ChartOfAccounts_Click(object sender, RoutedEventArgs e)
-        => await _openScreen("chart-of-accounts", null);
+        => await _openScreen!("chart-of-accounts", null);
 }

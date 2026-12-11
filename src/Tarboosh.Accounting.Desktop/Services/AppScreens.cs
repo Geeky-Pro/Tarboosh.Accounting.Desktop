@@ -74,7 +74,7 @@ public static class AppScreens
     public static InvoiceParameters NextInvoice() => new(_nextInvoiceNumber++);
 
     private static void RegisterPlaceholder(ScreenCatalog catalog, string key, string title)
-        => catalog.RegisterScreen(key, screen =>
+        => catalog.RegisterScreen<PlaceholderView>(key, screen =>
         {
             screen.Title = title;
             screen.ViewFactory = _ => new PlaceholderView(title);

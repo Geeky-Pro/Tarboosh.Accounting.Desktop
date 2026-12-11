@@ -22,7 +22,7 @@ public partial class MainWindow : TabbedWindow
         // One catalog for the whole workspace; floating windows inherit it.
         ScreenCatalog = AppScreens.Create(
             openScreen: (key, parameters) => OpenScreenAsync(key, parameters),
-            closeTab: tab => TabManager.CloseAsync(tab));
+            closeTab: tab => TabManager.CloseAsync(tab.Id));
 
         ConfirmUnsavedChangesAsync = ConfirmUnsavedChanges;
         NewTabCommand = new RelayCommand(
