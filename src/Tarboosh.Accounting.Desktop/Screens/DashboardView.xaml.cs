@@ -1,29 +1,34 @@
 using System.Windows;
 using System.Windows.Controls;
 using Tarboosh.Accounting.Desktop.Services;
+using Tarboosh.UI;
 
 namespace Tarboosh.Accounting.Desktop.Screens;
 
 /// <summary>
-/// The dashboard is an ordinary tab screen (pinned, not closable).
-/// Its shortcuts go through the same WorkspaceService as the menu bar.
+/// The dashboard is an ordinary catalog screen (pinned, not closable).
+/// Its shortcuts open screens through the same one-line catalog API as the menu.
 /// </summary>
 public partial class DashboardView : UserControl
 {
-    private readonly WorkspaceService _service;
+    private readonly Func<string, object?, ValueTask<ScreenOpenResult>> _openScreen;
+    private readonly Func<InvoiceParameters> _nextInvoice;
 
-    public DashboardView(WorkspaceService service)
+    public DashboardView(
+        Func<string, object?, ValueTask<ScreenOpenResult>> openScreen,
+        Func<InvoiceParameters> nextInvoice)
     {
-        _service = service;
+        _openScreen = openScreen;
+        _nextInvoice = nextInvoice;
         InitializeComponent();
     }
 
-    private void CompanyInfo_Click(object sender, RoutedEventArgs e)
-        => _service.OpenOrActivate("company-info", "بيانات الشركة", "company-info");
+    private async void CompanyInfo_Click(object sender, RoutedEventArgs e)
+        => await _openScreen("company-info", null);
 
-    private void NewSalesInvoice_Click(object sender, RoutedEventArgs e)
-        => _service.OpenNew("sales-invoice", "فاتورة مبيعات جديدة");
+    private async void NewSalesInvoice_Click(object sender, RoutedEventArgs e)
+        => await _openScreen("sales-invoice", _nextInvoice());
 
-    private void ChartOfAccounts_Click(object sender, RoutedEventArgs e)
-        => _service.OpenOrActivate("chart-of-accounts", "شجرة الحسابات", "placeholder");
+    private async void ChartOfAccounts_Click(object sender, RoutedEventArgs e)
+        => await _openScreen("chart-of-accounts", null);
 }
