@@ -31,10 +31,7 @@ public static class AppScreens
         {
             screen.Title = "الصفحة الرئيسية";
             screen.IsPinned = true;
-            // NOTE: CanClose = false currently vetoes the whole window close
-            // (TabManager.PrepareCloseAllAsync returns null if any tab cannot
-            // close), so the dashboard stays closable until the library treats
-            // CanClose as a tab-level affordance, not a shutdown veto.
+            screen.CanClose = false;
             screen.ViewFactory = _ => new DashboardView(openScreen, NextInvoice);
         });
 
