@@ -33,4 +33,8 @@
     <SolidColorBrush x:Key="App.Muted" Color="#5B6B7F" />
     <SolidColorBrush x:Key="App.OnAccent" Color="#FFFFFF" />
 
+    <!-- Smart_Acc original font (menu + buttons), embedded in the design
+         system assembly; falls back to the body font when absent. -->
+    <FontFamily x:Key="App.DexefFont">/Tarboosh.DesignSystem;component/Assets/Fonts/DEXEF.TTF#Dexef ERP, IBM Plex Sans Arabic, Segoe UI</FontFamily>
+
 </ResourceDictionary>

@@ -36,6 +36,8 @@
     <None Update="appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <!-- Smart_Acc menu icons, copied into Assets/Icons by the owner. -->
+    <Resource Include="Assets\Icons\*.png" Condition="Exists('Assets\Icons')" />
     <None Update="appsettings.local.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

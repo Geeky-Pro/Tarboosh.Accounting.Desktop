@@ -28,5 +28,8 @@
     <Resource Include="Assets\Fonts\Tajawal-Regular.ttf" Condition="Exists('Assets\Fonts\Tajawal-Regular.ttf')" />
     <Resource Include="Assets\Fonts\Tajawal-Medium.ttf" Condition="Exists('Assets\Fonts\Tajawal-Medium.ttf')" />
     <Resource Include="Assets\Fonts\Tajawal-Bold.ttf" Condition="Exists('Assets\Fonts\Tajawal-Bold.ttf')" />
+    <!-- Dexef ERP: the original Smart_Acc shell font, kept for menu/buttons
+         in the trial app at the owner's request (2026-12-15). -->
+    <Resource Include="Assets\Fonts\DEXEF.TTF" Condition="Exists('Assets\Fonts\DEXEF.TTF')" />
   </ItemGroup>
 </Project>

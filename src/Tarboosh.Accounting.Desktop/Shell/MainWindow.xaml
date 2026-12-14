@@ -11,13 +11,86 @@
          part of the shell, never of a page, and absent from floating windows. -->
     <ui:TabbedWindow.ApplicationHeader>
         <Menu Style="{StaticResource App.MainMenu}">
+            <!-- Full menu ported from Smart_Acc_Software_Form_2022 MainWindow.
+                 Items without a screen yet are disabled, not hidden. -->
             <MenuItem Header="ملف" Style="{StaticResource App.TopMenuItem}">
-                <MenuItem Header="بيانات الشركة" Click="CompanyInfo_Click" />
-                <MenuItem Header="فاتورة مبيعات جديدة" Click="NewSalesInvoice_Click" />
+                <MenuItem.Icon><Image Source="/Assets/Icons/menu_24px.png" Width="16" Height="16" /></MenuItem.Icon>
+                <MenuItem Header="بيانات الشركة" Click="CompanyInfo_Click">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/company_info.png" Width="16" Height="16" /></MenuItem.Icon>
+                </MenuItem>
                 <Separator />
-                <MenuItem Header="خروج" Click="Exit_Click" />
+                <MenuItem Header="قاعدة البيانات">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/database_administrator_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    <MenuItem Header="حفظ نسخة احتياطية" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/favorite_database_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                    <Separator />
+                    <MenuItem Header="إسترجاع نسخة احتياطية" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/database_import_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                    <Separator />
+                    <MenuItem Header="الحفظ التلفائي لقاعدة البيانات" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/database_backup_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                    <Separator />
+                    <MenuItem Header="محو محتويات البرنامج" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/remove_data_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="الشركات">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/related_companies_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    <MenuItem Header="إضافة شركة" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/new_company_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                    <Separator />
+                    <MenuItem Header="فتح شركة" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/related_companies_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                    <Separator />
+                    <MenuItem Header="حذف شركة" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/company_minus_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="الفروع">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/headquarters_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    <MenuItem Header="إضافة فرع" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/add_office_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                    <Separator />
+                    <MenuItem Header="مراجعة الفروع" IsEnabled="False">
+                        <MenuItem.Icon><Image Source="/Assets/Icons/office_365_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="الخصائص" IsEnabled="False">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/settings_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="إعدادات الجهاز الحالي" IsEnabled="False">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/settings_devics_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="استيراد من إكسل">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/excel_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                    <MenuItem Header="استيراد الاصناف" IsEnabled="False" />
+                    <Separator />
+                    <MenuItem Header="استيراد العملاء" IsEnabled="False" />
+                    <Separator />
+                    <MenuItem Header="استيراد الموردين" IsEnabled="False" />
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="شريط الاخبار" IsEnabled="False">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/news_headline_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="خروج" Click="Exit_Click">
+                    <MenuItem.Icon><Image Source="/Assets/Icons/exit_16px.png" Width="16" Height="16" /></MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
             <MenuItem Header="الفهرس" Style="{StaticResource App.TopMenuItem}">
+                <MenuItem.Icon><Image Source="/Assets/Icons/index_24px.png" Width="16" Height="16" /></MenuItem.Icon>
                 <MenuItem Header="الأصناف" Click="Items_Click" />
                 <MenuItem Header="بيانات الشركة" Click="CompanyInfo_Click" />
             </MenuItem>

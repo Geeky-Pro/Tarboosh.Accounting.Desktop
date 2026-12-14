@@ -6,13 +6,13 @@
       MenuOnline / Top / Sub / Sep): burnt-orange bar (#C13E04, height 40),
       white top-level labels, blue hover (#106EBE), white rounded submenu
       cards, navy submenu text (#0F1F34), pale-blue highlight (#EFF6FC).
-      Font follows the central design system instead of the original Dexef ERP.
+      Font is the original Dexef ERP, at the owner's request.
     -->
 
     <Style x:Key="App.MainMenu" TargetType="Menu">
         <Setter Property="Background" Value="{StaticResource App.Orange}" />
         <Setter Property="Foreground" Value="{StaticResource App.OnAccent}" />
-        <Setter Property="FontFamily" Value="{DynamicResource Tb.FontFamily}" />
+        <Setter Property="FontFamily" Value="{StaticResource App.DexefFont}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Padding" Value="6,0" />
@@ -21,7 +21,7 @@
     <!-- Top-level item on the orange bar (Smart_Acc "MenuOnline"/"Top") -->
     <Style x:Key="App.TopMenuItem" TargetType="MenuItem">
         <Setter Property="Foreground" Value="{StaticResource App.OnAccent}" />
-        <Setter Property="FontFamily" Value="{DynamicResource Tb.FontFamily}" />
+        <Setter Property="FontFamily" Value="{StaticResource App.DexefFont}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Template">
             <Setter.Value>
@@ -71,7 +71,7 @@
     <!-- Submenu item (Smart_Acc "Sub") -->
     <Style TargetType="MenuItem">
         <Setter Property="Foreground" Value="{StaticResource App.Navy}" />
-        <Setter Property="FontFamily" Value="{DynamicResource Tb.FontFamily}" />
+        <Setter Property="FontFamily" Value="{StaticResource App.DexefFont}" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="Template">
             <Setter.Value>
