@@ -5,7 +5,7 @@
     Title="نظام طربوش المحاسبي" Width="1180" Height="760" MinWidth="900" MinHeight="560"
     WindowStartupLocation="CenterScreen"
     Background="{DynamicResource Workspace.Surface}"
-    FlowDirection="RightToLeft" FontFamily="Segoe UI">
+    FlowDirection="RightToLeft" FontFamily="{DynamicResource Tb.FontFamily}">
 
     <!-- The fixed orange application bar lives in the window's header region:
          part of the shell, never of a page, and absent from floating windows. -->
