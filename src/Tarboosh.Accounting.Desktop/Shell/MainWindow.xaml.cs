@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using Tarboosh.Accounting.Desktop.Services;
+using Tarboosh.Accounting.Desktop.Styles;
 using Tarboosh.TabbedWorkspace.Models;
 using Tarboosh.UI;
 
@@ -18,6 +19,7 @@ public partial class MainWindow : TabbedWindow
     {
         InitializeComponent();
         ThemeManager.ApplyTheme(Application.Current.Resources, WorkspaceTheme.Light);
+        TabTheme.Apply(Application.Current.Resources);
 
         // One catalog for the whole workspace; floating windows inherit it.
         ScreenCatalog = AppScreens.Create(
