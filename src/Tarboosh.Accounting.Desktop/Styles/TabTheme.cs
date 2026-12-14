@@ -15,14 +15,15 @@ public static class TabTheme
     public static void Apply(ResourceDictionary resources)
     {
         // Palette — light, neutral, orange accent (app identity).
-        resources["Workspace.Surface"] = Brush("#FFF3F3F3");      // strip background
-        resources["Workspace.TabSurface"] = Brush("#FFE7E7E7");   // inactive tab
-        resources["Workspace.TabHover"] = Brush("#FFDCDCDC");     // hover
-        resources["Workspace.TabActive"] = Brush("#FFFFFFFF");    // active merges with content
+        resources["Workspace.Surface"] = Brush("#FFD9D9D9");      // strip background
+        resources["Workspace.TabSurface"] = Brush("#00000000");   // inactive tab
+        resources["Workspace.TabHover"] = Brush("#FFE8E8E8");     // hover
+        resources["Workspace.TabActive"] = Brush("#FFC13E04");    // active merges with the orange bar below
+        resources["Workspace.TabActiveForeground"] = Brush("#FFFFFFFF");
         resources["Workspace.Border"] = Brush("#FFD6D6D6");
         resources["Workspace.Foreground"] = Brush("#FF1B1B1B");
         resources["Workspace.Muted"] = Brush("#FF616161");
-        resources["Workspace.Accent"] = Brush("#FFF26522");       // Tarboosh orange
+        resources["Workspace.Accent"] = Brush("#FF2563EB");       // pin/dirty stay visible on the orange active tab
         resources["Workspace.DangerHover"] = Brush("#FFFDECEA");
         resources["Workspace.Focus"] = Brush("#FFF26522");
         resources["Workspace.Disabled"] = Brush("#FFBDBDBD");
