@@ -20,7 +20,10 @@ ALTER ROLE [db_datareader] ADD MEMBER [tarboosh_trial];
 كلمة المرور تُكتب على الجهاز مباشرة ولا تُرسل بالمحادثة ولا تُرفع لـ GitHub.
 
 ## سلسلة الاتصال
-تُقرأ من `appsettings.json` بجانب التطبيق (غير مرفوع). مثال Windows Authentication:
+`appsettings.json` المرفوع لـ GitHub قالب فقط (كلمة مرور وهمية) — لا تُكتب فيه
+كلمة مرور حقيقية أبداً. انسخه باسم `appsettings.local.json` بجانبه في مشروع
+التطبيق، وحط سلسلة الاتصال الحقيقية هناك: الملف المحلي مُتجاهَل في `.gitignore`
+فيستحيل رفعه بالغلط، والتطبيق يقرأه بعد القالب فيتقدّم عليه. مثال Windows Authentication:
 ```json
 {
   "ConnectionStrings": {

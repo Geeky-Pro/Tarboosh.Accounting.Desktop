@@ -31,8 +31,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Local machine settings (connection string). Never commit a password. -->
+    <!-- Tracked template only (placeholder password). The real connection
+         string goes in appsettings.local.json, which is git-ignored. -->
     <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="appsettings.local.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
