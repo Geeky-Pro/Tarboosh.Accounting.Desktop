@@ -67,7 +67,13 @@ public static class AppScreens
         RegisterPlaceholder(catalog, "items", "الأصناف");
         RegisterPlaceholder(catalog, "sales-review", "مراجعة مبيعات");
         RegisterPlaceholder(catalog, "purchase-invoice", "فاتورة مشتريات جديدة");
-        RegisterPlaceholder(catalog, "chart-of-accounts", "شجرة الحسابات");
+        // Chart of accounts: first real data screen (Phase 1, read-only
+        // against EFA12025 through Tarboosh.Data). Singleton like company info.
+        catalog.RegisterScreen<ChartOfAccountsView>("chart-of-accounts", screen =>
+        {
+            screen.Title = "شجرة الحسابات";
+            screen.ViewFactory = _ => new ChartOfAccountsView();
+        });
         RegisterPlaceholder(catalog, "customers", "العملاء");
 
         return catalog;

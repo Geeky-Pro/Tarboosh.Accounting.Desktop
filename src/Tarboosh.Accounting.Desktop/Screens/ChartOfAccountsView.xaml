@@ -1,0 +1,48 @@
+<UserControl x:Class="Tarboosh.Accounting.Desktop.Screens.ChartOfAccountsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top"
+                   Text="شجرة الحسابات"
+                   Style="{DynamicResource Tb.Title}" />
+        <TextBlock DockPanel.Dock="Top"
+                   Margin="0,4,0,12"
+                   Text="قراءة حية من قاعدة EFA12025 — بدون أي كتابة"
+                   Style="{DynamicResource Tb.Muted}" />
+
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SearchBox"
+                     Grid.Column="0"
+                     Style="{DynamicResource Tb.TextBox}"
+                     KeyDown="SearchBox_KeyDown" />
+            <Button Grid.Column="1"
+                    Margin="8,0,0,0"
+                    Content="بحث"
+                    Style="{DynamicResource Tb.Button.Primary}"
+                    Click="Search_Click" />
+        </Grid>
+
+        <TextBlock x:Name="StatusText"
+                   DockPanel.Dock="Bottom"
+                   Margin="0,8,0,0"
+                   Style="{DynamicResource Tb.Muted}" />
+
+        <Border Style="{DynamicResource Tb.Card}">
+            <TreeView x:Name="AccountsTree"
+                      BorderThickness="0"
+                      Background="Transparent">
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                        <TextBlock Text="{Binding Display}"
+                                   Style="{DynamicResource Tb.Body}" />
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+        </Border>
+    </DockPanel>
+</UserControl>
