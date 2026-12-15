@@ -57,13 +57,13 @@ public static class AppScreens
         // Sales invoice: a document screen. Identity comes from the invoice
         // number, so the same invoice can never open twice, while different
         // invoices get separate tabs.
-        catalog.RegisterScreen<InvoiceParameters, PlaceholderView>("sales-invoice", screen =>
+        catalog.RegisterScreen<InvoiceParameters, SalesInvoicePilot>("sales-invoice", screen =>
         {
             screen.Icon = LetterIcon("ف", "#16834A");
             screen.TitleSelector = p => $"فاتورة مبيعات #{p.InvoiceId}";
             screen.TabKeySelector = p => $"sales-invoice:{p.InvoiceId}";
             screen.ViewFactory = context =>
-                new PlaceholderView($"فاتورة مبيعات #{context.Parameters.InvoiceId}");
+                new SalesInvoicePilot();
         });
 
         // Placeholder singleton screens until the real ones are built.
