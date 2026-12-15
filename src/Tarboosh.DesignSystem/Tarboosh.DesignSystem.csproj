@@ -7,9 +7,9 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>Tarboosh.DesignSystem</RootNamespace>
     <AssemblyName>Tarboosh.DesignSystem</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.1.0-preview.1</Version>
     <PackageId>Tarboosh.DesignSystem</PackageId>
-    <Description>Central WPF design system for Tarboosh projects: tokens, Light/Dark themes and shared control styles.</Description>
+    <Description>Tarboosh design system: tokens, styles and controls for accounting desktop apps.</Description>
   </PropertyGroup>
 
   <!-- Embedded fonts (owner decision 2026-12-11): IBM Plex Sans Arabic (body),

@@ -7,6 +7,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <!-- Central design system (Tb.* tokens, styles, fonts) -->
                 <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Theme.xaml" />
+                <!-- New design system tokens, styles and controls -->
+                <ResourceDictionary Source="/Tarboosh.DesignSystem;component/Themes/Generic.xaml" />
                 <!-- App-local styles -->
                 <ResourceDictionary Source="Styles/Colors.xaml" />
                 <ResourceDictionary Source="Styles/Controls.xaml" />
