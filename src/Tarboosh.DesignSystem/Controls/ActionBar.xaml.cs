@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -17,13 +18,16 @@ public partial class ActionBar : UserControl
     public ActionBar()
     {
         InitializeComponent();
-        Actions = new ObservableCollection<UIElement>();
-        Actions.CollectionChanged += (_, _) => Rebuild();
+        // Unparented backing collection: elements get their visual parent
+        // only when Rebuild adds them to Host. A UIElementCollection built
+        // with (this, this) parents each action to the ActionBar itself,
+        // and WPF then rejects adding it to Host.Children at runtime.
+        Actions.CollectionChanged += OnActionsChanged;
     }
 
-    public ObservableCollection<UIElement> Actions { get; }
+    public ObservableCollection<UIElement> Actions { get; } = [];
 
-    private void Rebuild()
+    private void OnActionsChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         Host.Children.Clear();
         foreach (UIElement action in Actions)

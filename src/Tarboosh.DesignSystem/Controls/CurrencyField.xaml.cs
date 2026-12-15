@@ -1,4 +1,5 @@
 using System.Collections;
+using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,7 +10,7 @@ namespace Tarboosh.DesignSystem.Controls;
 /// Amount field with the currency selector inside it, exchange rate and
 /// local equivalent underneath. Changing currency recalculates immediately.
 /// </summary>
-public partial class CurrencyField : UserControl
+public partial class CurrencyField : UserControl, INotifyPropertyChanged
 {
     public static readonly DependencyProperty CurrenciesProperty =
         DependencyProperty.Register(nameof(Currencies), typeof(IEnumerable), typeof(CurrencyField));
@@ -24,7 +25,7 @@ public partial class CurrencyField : UserControl
         DependencyProperty.Register(nameof(Amount), typeof(decimal), typeof(CurrencyField),
             new FrameworkPropertyMetadata(0m,
                 FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                (d, _) => ((CurrencyField)d).RefreshRate()));
+                (d, _) => ((CurrencyField)d).OnAmountChanged()));
 
     public static readonly DependencyProperty ExchangeRateProperty =
         DependencyProperty.Register(nameof(ExchangeRate), typeof(decimal), typeof(CurrencyField),
@@ -66,6 +67,10 @@ public partial class CurrencyField : UserControl
         set => SetValue(BaseCurrencyProperty, value);
     }
 
+    private bool _amountFromText;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
     public string AmountText
     {
         get => Amount.ToString("N2", CultureInfo.InvariantCulture);
@@ -73,8 +78,22 @@ public partial class CurrencyField : UserControl
         {
             if (decimal.TryParse(value, NumberStyles.Number,
                     CultureInfo.InvariantCulture, out var parsed))
-                Amount = parsed;
+            {
+                // Guard: reformatting the text while the user is typing
+                // would fight their input ("1" -> "1.00" mid-keystroke).
+                _amountFromText = true;
+                try { Amount = parsed; }
+                finally { _amountFromText = false; }
+            }
         }
+    }
+
+    private void OnAmountChanged()
+    {
+        RefreshRate();
+        if (!_amountFromText)
+            PropertyChanged?.Invoke(this,
+                new PropertyChangedEventArgs(nameof(AmountText)));
     }
 
     private void RefreshRate()

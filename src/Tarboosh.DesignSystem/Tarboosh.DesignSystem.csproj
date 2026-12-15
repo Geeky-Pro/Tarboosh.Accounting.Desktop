@@ -4,9 +4,32 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
     <RootNamespace>Tarboosh.DesignSystem</RootNamespace>
     <AssemblyName>Tarboosh.DesignSystem</AssemblyName>
     <Version>0.1.0-preview.1</Version>
+    <PackageId>Tarboosh.DesignSystem</PackageId>
     <Description>Tarboosh design system: tokens, styles and controls for accounting desktop apps.</Description>
   </PropertyGroup>
+
+  <!-- Embedded fonts (owner decision 2026-12-11): IBM Plex Sans Arabic (body),
+       Cairo (headings), Tajawal (alternative) — all OFL, files in Assets/Fonts/.
+       Referenced from Tokens.xaml via folder pack URIs. Each include is
+       conditional: when a file is absent the build still succeeds and the
+       font tokens fall back to Segoe UI / Tahoma. -->
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\IBMPlexSansArabic-Regular.ttf" Condition="Exists('Assets\Fonts\IBMPlexSansArabic-Regular.ttf')" />
+    <Resource Include="Assets\Fonts\IBMPlexSansArabic-Medium.ttf" Condition="Exists('Assets\Fonts\IBMPlexSansArabic-Medium.ttf')" />
+    <Resource Include="Assets\Fonts\IBMPlexSansArabic-SemiBold.ttf" Condition="Exists('Assets\Fonts\IBMPlexSansArabic-SemiBold.ttf')" />
+    <Resource Include="Assets\Fonts\IBMPlexSansArabic-Bold.ttf" Condition="Exists('Assets\Fonts\IBMPlexSansArabic-Bold.ttf')" />
+    <Resource Include="Assets\Fonts\Cairo-Regular.ttf" Condition="Exists('Assets\Fonts\Cairo-Regular.ttf')" />
+    <Resource Include="Assets\Fonts\Cairo-SemiBold.ttf" Condition="Exists('Assets\Fonts\Cairo-SemiBold.ttf')" />
+    <Resource Include="Assets\Fonts\Cairo-Bold.ttf" Condition="Exists('Assets\Fonts\Cairo-Bold.ttf')" />
+    <Resource Include="Assets\Fonts\Tajawal-Regular.ttf" Condition="Exists('Assets\Fonts\Tajawal-Regular.ttf')" />
+    <Resource Include="Assets\Fonts\Tajawal-Medium.ttf" Condition="Exists('Assets\Fonts\Tajawal-Medium.ttf')" />
+    <Resource Include="Assets\Fonts\Tajawal-Bold.ttf" Condition="Exists('Assets\Fonts\Tajawal-Bold.ttf')" />
+    <!-- Dexef ERP: the original Smart_Acc shell font, kept for menu/buttons
+         in the trial app at the owner's request (2026-12-15). -->
+    <Resource Include="Assets\Fonts\DEXEF.TTF" Condition="Exists('Assets\Fonts\DEXEF.TTF')" />
+  </ItemGroup>
 </Project>
