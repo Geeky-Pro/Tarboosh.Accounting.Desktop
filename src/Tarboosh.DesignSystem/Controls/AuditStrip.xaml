@@ -1,0 +1,17 @@
+<UserControl x:Class="Tarboosh.DesignSystem.Controls.AuditStrip"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource border.default}" Padding="0,10,0,0">
+    <WrapPanel>
+      <TextBlock FontSize="{DynamicResource font.size.helper}"
+                 Foreground="{DynamicResource text.secondary}" Margin="0,0,24,0"
+                 Text="{Binding Summary, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+      <TextBlock FontSize="{DynamicResource font.size.helper}" Margin="0,0,24,0">
+        <Hyperlink Foreground="{DynamicResource action.primary}"
+                   Command="{Binding FullLogCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
+          سجل التدقيق الكامل
+        </Hyperlink>
+      </TextBlock>
+    </WrapPanel>
+  </Border>
+</UserControl>
