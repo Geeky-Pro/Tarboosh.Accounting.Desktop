@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -16,11 +17,11 @@ public partial class ActionBar : UserControl
     public ActionBar()
     {
         InitializeComponent();
-        Actions = new UIElementCollection(this, this);
+        Actions = new ObservableCollection<UIElement>();
         Actions.CollectionChanged += (_, _) => Rebuild();
     }
 
-    public UIElementCollection Actions { get; }
+    public ObservableCollection<UIElement> Actions { get; }
 
     private void Rebuild()
     {

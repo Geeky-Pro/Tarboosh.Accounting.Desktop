@@ -2,11 +2,12 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <StackPanel>
-    <TextBlock Style="{DynamicResource Tarboosh.FieldLabel}">
-      <Run Text="{Binding Label, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
-      <Run Text=" *" Foreground="{DynamicResource brand.accent}" FontWeight="Bold"
-           x:Name="RequiredMark"/>
-    </TextBlock>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Style="{DynamicResource Tarboosh.FieldLabel}" Margin="0"
+                 Text="{Binding Label, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+      <TextBlock Text=" *" Foreground="{DynamicResource brand.accent}" FontWeight="Bold"
+                 x:Name="RequiredMark"/>
+    </StackPanel>
     <TextBox x:Name="Input" Style="{DynamicResource Tarboosh.TextBox}"
              Text="{Binding Value, RelativeSource={RelativeSource AncestorType=UserControl}, UpdateSourceTrigger=PropertyChanged}"/>
     <TextBlock x:Name="Helper" Style="{DynamicResource Tarboosh.HelperText}"
