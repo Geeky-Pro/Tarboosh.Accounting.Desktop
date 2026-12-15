@@ -1,0 +1,102 @@
+<UserControl x:Class="Tarboosh.Accounting.Desktop.Screens.SalesInvoicePilot"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ds="clr-namespace:Tarboosh.DesignSystem.Controls;assembly=Tarboosh.DesignSystem"
+             FlowDirection="RightToLeft"
+             Background="{DynamicResource surface.app}">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border Background="{DynamicResource surface.card}"
+            BorderBrush="{DynamicResource border.default}" BorderThickness="1"
+            CornerRadius="{DynamicResource radius.card}" Margin="20" Padding="20">
+      <StackPanel>
+        <DockPanel>
+          <TextBlock Text="فاتورة مبيعات" FontSize="{DynamicResource font.size.title}"
+                     FontWeight="Bold" Foreground="{DynamicResource text.primary}"
+                     VerticalAlignment="Center"/>
+          <ds:StatusBadge Status="Review" Text="◐ قيد مراجعة" Margin="12,0,0,0"
+                          VerticalAlignment="Center"/>
+          <TextBlock Text="رقم INV-2026-0142 · فرع صنعاء الرئيسي"
+                     Foreground="{DynamicResource text.secondary}"
+                     HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ds:ActionBar Margin="0,14,0,0">
+          <Button Content="➕ جديد  Ctrl+N" Style="{DynamicResource Tarboosh.Button.Neutral}"/>
+          <Button Content="✎ تعديل  Ctrl+M" Style="{DynamicResource Tarboosh.Button.Neutral}"/>
+          <Button Content="🗑 حذف  Ctrl+D" Style="{DynamicResource Tarboosh.Button.Danger}"/>
+          <Button Content="💾 حفظ واعتماد  Ctrl+S" Style="{DynamicResource Tarboosh.Button.Success}"/>
+          <Button Content="ترحيل نهائي" Style="{DynamicResource Tarboosh.Button.Accent}"
+                  IsEnabled="False" ToolTip="الترحيل بعد الاعتماد، وبلا اختصار حتى لا يُضغط سهواً"/>
+          <Button Content="🖨 طباعة  Ctrl+P" Style="{DynamicResource Tarboosh.Button.Neutral}"/>
+          <Button Content="إغلاق  Ctrl+Q" Style="{DynamicResource Tarboosh.Button.Text}"/>
+        </ds:ActionBar>
+
+        <UniformGrid Columns="3" Margin="0,16,0,0">
+          <ds:LabelledField Label="العميل" IsRequired="True" Value="محلات النور التجارية"
+                            HelperText="حد الائتمان 1,500,000 · الرصيد الحالي 320,400" Margin="0,0,12,12"/>
+          <ds:LabelledField Label="التاريخ" Value="2026-12-15" Margin="0,0,12,12"/>
+          <ds:LabelledField Label="المخزن" Value="المخزن الرئيسي" Margin="0,0,0,12"/>
+          <StackPanel Margin="0,0,12,0">
+            <TextBlock Text="عملة الفاتورة" Style="{DynamicResource Tarboosh.FieldLabel}"/>
+            <ds:CurrencyField Currencies="{Binding Currencies}" Currency="ر.ي"
+                              Amount="2171500" BaseCurrency="ر.ي"/>
+          </StackPanel>
+          <ds:LabelledField Label="طريقة الدفع" Value="آجل — 30 يوم" Margin="0,0,12,0"/>
+          <ds:LabelledField Label="مندوب المبيعات" Value="خالد المندوب"/>
+        </UniformGrid>
+
+        <TabControl Style="{DynamicResource Tarboosh.InnerTabs}" Margin="0,18,0,0">
+          <TabItem Header="الأسطر (3)" Style="{DynamicResource Tarboosh.InnerTab}">
+            <StackPanel>
+              <DataGrid x:Name="LinesGrid" Style="{DynamicResource Tarboosh.LineGrid}"
+                        RowStyle="{DynamicResource Tarboosh.DataGrid.Row}"
+                        ColumnHeaderStyle="{DynamicResource Tarboosh.DataGrid.Header}"
+                        CellStyle="{DynamicResource Tarboosh.DataGrid.Cell}"
+                        ItemsSource="{Binding Lines}" Margin="0,14,0,0">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="الصنف" Binding="{Binding Item}" Width="*"/>
+                  <DataGridTextColumn Header="الوحدة" Binding="{Binding Unit}" Width="90"/>
+                  <DataGridTextColumn Header="الكمية" Binding="{Binding Quantity}" Width="100"/>
+                  <DataGridTextColumn Header="السعر" Binding="{Binding Price, StringFormat=N2}" Width="130"/>
+                  <DataGridTextColumn Header="خصم %" Binding="{Binding Discount}" Width="90"/>
+                  <DataGridTextColumn Header="إجمالي السطر" Binding="{Binding LineTotal, StringFormat=N2}"
+                                      IsReadOnly="True" Width="140"/>
+                </DataGrid.Columns>
+              </DataGrid>
+              <UniformGrid Columns="4" Margin="0,16,0,0">
+                <Border Background="{DynamicResource surface.sunken}" CornerRadius="{DynamicResource radius.card}" Padding="12" Margin="0,0,12,0">
+                  <StackPanel><TextBlock Text="قبل الخصم" Style="{DynamicResource Tarboosh.HelperText}"/>
+                  <TextBlock Text="{Binding Gross, StringFormat=N2}" FontSize="20" FontWeight="Bold"
+                             Foreground="{DynamicResource text.primary}"/></StackPanel>
+                </Border>
+                <Border Background="{DynamicResource surface.sunken}" CornerRadius="{DynamicResource radius.card}" Padding="12" Margin="0,0,12,0">
+                  <StackPanel><TextBlock Text="الخصم" Style="{DynamicResource Tarboosh.HelperText}"/>
+                  <TextBlock Text="{Binding DiscountTotal, StringFormat=N2}" FontSize="20" FontWeight="Bold"
+                             Foreground="{DynamicResource text.primary}"/></StackPanel>
+                </Border>
+                <Border Background="{DynamicResource surface.sunken}" CornerRadius="{DynamicResource radius.card}" Padding="12" Margin="0,0,12,0">
+                  <StackPanel><TextBlock Text="أعباء نقل وتحميل" Style="{DynamicResource Tarboosh.HelperText}"/>
+                  <TextBlock Text="45,000.00" FontSize="20" FontWeight="Bold"
+                             Foreground="{DynamicResource text.primary}"/></StackPanel>
+                </Border>
+                <Border Background="{DynamicResource surface.shell}" CornerRadius="{DynamicResource radius.card}" Padding="12">
+                  <StackPanel><TextBlock Text="الإجمالي المستحق ر.ي" Foreground="{DynamicResource text.onShell}"/>
+                  <TextBlock Text="{Binding NetDue, StringFormat=N2}" FontSize="20" FontWeight="Bold"
+                             Foreground="{DynamicResource text.onShell}"/></StackPanel>
+                </Border>
+              </UniformGrid>
+            </StackPanel>
+          </TabItem>
+          <TabItem Header="الأعباء (1)" Style="{DynamicResource Tarboosh.InnerTab}"/>
+          <TabItem Header="العمولات" Style="{DynamicResource Tarboosh.InnerTab}"/>
+          <TabItem Header="الأقساط (4)" Style="{DynamicResource Tarboosh.InnerTab}"/>
+          <TabItem Header="الضرائب" Style="{DynamicResource Tarboosh.InnerTab}"/>
+          <TabItem Header="حقول إضافية" Style="{DynamicResource Tarboosh.InnerTab}"/>
+        </TabControl>
+
+        <ds:AuditStrip Margin="0,18,0,0"
+                       Summary="أنشأه أحمد المحاسب 2026-12-15 09:12 · آخر تعديل سارة الإدخال 10:40 · بانتظار اعتماد حسين طربوش"/>
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>
